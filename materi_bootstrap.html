@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fundamental Bootstrap - Framework CSS</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS (Untuk UI Modul) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #7952b3;      /* Bootstrap Purple */
+            --secondary: #6f42c1;    /* Bootstrap Dark Purple */
+            --dark: #212529;         /* Very Dark Gray */
+            --light: #f8f9fa;        /* Light Background */
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, #563d7c 100%);
+            color: white;
+            padding: 5rem 0;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid #ffc107;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Card Styling */
+        .materi-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            background: white;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .materi-header {
+            background-color: #f3e8ff;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e9d5ff;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary);
+        }
+
+        /* Beautiful Code Block */
+        .code-window {
+            background: #212529;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+            height: 100%;
+        }
+        .code-window-header {
+            background: #343a40;
+            padding: 8px 15px;
+            display: flex;
+            gap: 6px;
+        }
+        .mac-btn { width: 12px; height: 12px; border-radius: 50%; }
+        .mac-btn.red { background: #ef4444; }
+        .mac-btn.yellow { background: #f59e0b; }
+        .mac-btn.green { background: #10b981; }
+
+        pre {
+            margin: 0;
+            padding: 1.5rem;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        /* HTML/CSS Highlighting Colors */
+        .tag { color: #f472b6; } /* Tag Name */
+        .attr { color: #38bdf8; } /* Attribute */
+        .val { color: #a3e635; } /* Value */
+        .c { color: #64748b; font-style: italic; } /* Comment */
+
+        /* Output Preview Box */
+        .preview-box {
+            padding: 1.5rem;
+            border: 2px dashed #d8b4fe;
+            border-radius: 12px;
+            background: #ffffff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .badge-bs {
+            background-color: var(--secondary);
+            color: white;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <div class="hero-section text-center">
+        <div class="container">
+            <div class="hero-icon">🅱️</div>
+            <h1 class="display-4 fw-bold mb-3">Bootstrap Framework</h1>
+            <p class="lead mb-0 text-light opacity-75">Membangun Desain Web Responsif dan Modern Lebih Cepat</p>
+        </div>
+    </div>
+
+    <main class="container">
+        
+        <!-- 1. Studi Masalah: Mengapa Butuh Framework? -->
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-bs">1</span> Mengapa Kita Perlu Framework CSS?
+            </div>
+            <div class="p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <p class="mb-3">Di materi CSS sebelumnya, Anda telah merasakan bagaimana cara membuat tombol (<em>button</em>) dari nol, atau menyusun <em>Grid Layout</em> secara manual. Semuanya membutuhkan <strong>puluhan baris kode CSS</strong>.</p>
+                        <p>Bayangkan jika Anda harus membuat ratusan halaman web dengan batas waktu (<em>deadline</em>) yang sangat sempit. Mengetik CSS manual akan sangat memakan waktu. Di sinilah <strong>Framework CSS</strong> seperti Bootstrap hadir.</p>
+                        <div class="alert alert-info border-0 shadow-sm mt-3">
+                            <h5 class="fw-bold">💡 Apa itu Bootstrap?</h5>
+                            <p class="mb-0">Bootstrap adalah kumpulan kode CSS dan JS yang <strong>sudah dituliskan (pre-written)</strong> oleh orang lain (awalnya oleh tim Twitter). Kita hanya perlu memanggil nama <em>Class</em>-nya saja untuk mendapatkan desain yang cantik dan responsif seketika.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-5 text-center">
+                        <div class="bg-light p-3 rounded border">
+                            <h6 class="fw-bold text-muted mb-3">Perbandingan</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-danger fw-bold">CSS Manual:</span>
+                                <code>background, padding, border-radius... (10 baris)</code>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-success fw-bold">Bootstrap:</span>
+                                <code>class="btn btn-primary" (1 baris)</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Perbandingan Komprehensif (Native vs Bootstrap) -->
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-bs">2</span> Perbandingan Lengkap: Native vs Bootstrap
+            </div>
+            <div class="p-4">
+                <p class="mb-4 text-muted">Untuk benar-benar memahami kekuatan Bootstrap, mari kita bandingkan seberapa banyak kode yang bisa Anda pangkas baik di sisi CSS maupun JavaScript.</p>
+                
+                <div class="row g-4">
+                    <!-- Contoh 1: Button -->
+                    <div class="col-md-4">
+                        <div class="border rounded p-3 h-100 bg-light">
+                            <h6 class="fw-bold text-center mb-3">1. Membuat Tombol</h6>
+                            <div class="mb-3">
+                                <span class="badge bg-danger mb-2">CSS Manual (10 Baris)</span>
+                                <pre class="bg-dark text-white p-2 rounded" style="font-size:11px;"><code>.btn-ku {
+  background-color: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.btn-ku:hover {
+  background-color: darkblue;
+}</code></pre>
+                            </div>
+                            <div>
+                                <span class="badge bg-success mb-2">Bootstrap (1 Baris HTML)</span>
+                                <pre class="bg-dark text-white p-2 rounded" style="font-size:11px;"><code>&lt;button class="btn btn-primary"&gt;
+  Kirim
+&lt;/button&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh 2: Flexbox & Layout -->
+                    <div class="col-md-4">
+                        <div class="border rounded p-3 h-100 bg-light">
+                            <h6 class="fw-bold text-center mb-3">2. Posisi di Tengah Layar</h6>
+                            <div class="mb-3">
+                                <span class="badge bg-danger mb-2">CSS Manual (5 Baris)</span>
+                                <pre class="bg-dark text-white p-2 rounded" style="font-size:11px;"><code>.tengah {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}</code></pre>
+                            </div>
+                            <div>
+                                <span class="badge bg-success mb-2">Bootstrap (Utility Classes)</span>
+                                <pre class="bg-dark text-white p-2 rounded" style="font-size:11px;"><code>&lt;div class="d-flex 
+justify-content-center 
+align-items-center vh-100"&gt;
+  Isi Konten
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh 3: JavaScript Modal -->
+                    <div class="col-md-4">
+                        <div class="border rounded p-3 h-100 bg-light">
+                            <h6 class="fw-bold text-center mb-3">3. Logika JS (Popup Modal)</h6>
+                            <div class="mb-3">
+                                <span class="badge bg-danger mb-2">JS Manual (Belasan Baris)</span>
+                                <pre class="bg-dark text-white p-2 rounded" style="font-size:11px;"><code>// Tangkap elemen
+let btn = getElementById('myBtn');
+let modal = getElementById('modal');
+btn.onclick = function() {
+  modal.style.display = "block";
+}
+// Dan logika tutup/klik di luar...</code></pre>
+                            </div>
+                            <div>
+                                <span class="badge bg-success mb-2">Bootstrap (0 Baris JS)</span>
+                                <pre class="bg-dark text-white p-2 rounded" style="font-size:11px;"><code>&lt;!-- Hanya tambah Atribut Data --&gt;
+&lt;button data-bs-toggle="modal" 
+  data-bs-target="#myModal"&gt;
+  Buka Modal
+&lt;/button&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Dokumentasi -->
+                <div class="alert alert-warning border-0 shadow-sm mt-4 d-flex align-items-center gap-3">
+                    <span style="font-size: 2rem;">📚</span>
+                    <div>
+                        <h5 class="fw-bold mb-1">Membaca Dokumentasi adalah Kunci!</h5>
+                        <p class="mb-0 text-dark">Karena class Bootstrap sangat banyak, Anda tidak perlu menghafalnya. Biasakan untuk selalu membuka dokumentasi resmi saat membuat website.</p>
+                        <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" class="btn btn-dark btn-sm mt-2 fw-bold rounded-pill">📖 Buka Dokumentasi Bootstrap 5.3 &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Cara Memasang Bootstrap -->
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-bs">3</span> Starter Template Bootstrap 5
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-7 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Cara termudah menggunakan Bootstrap adalah dengan menyematkan link <strong>CDN (Content Delivery Network)</strong>. Anda cukup menempelkan link CSS di <code>&lt;head&gt;</code> dan link JS di bagian bawah <code>&lt;body&gt;</code>.</p>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="c">&lt;!doctype html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"utf-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Bootstrap demo<span class="tag">&lt;/title&gt;</span>
+    <span class="c">&lt;!-- Link CSS Bootstrap --&gt;</span>
+    <span class="tag">&lt;link</span> <span class="attr">href</span>=<span class="val">"https://cdn.jsdelivr.net/.../bootstrap.min.css"</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Hello, world!<span class="tag">&lt;/h1&gt;</span>
+    
+    <span class="c">&lt;!-- Script JS Bootstrap --&gt;</span>
+    <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"https://cdn.jsdelivr.net/.../bootstrap.bundle.min.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="preview-box h-100 align-items-center text-center">
+                        <h4 class="fw-bold mb-3">Siap Digunakan!</h4>
+                        <p class="small text-muted">Dengan menyisipkan dua baris kode tersebut, Anda resmi mengaktifkan kekuatan penuh Bootstrap di dokumen HTML Anda. Tidak perlu lagi CSS reset, tipografi dasar sudah menjadi rapi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Sistem Grid (Grid System) -->
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-bs">4</span> Grid System & Container (Kekuatan Utama)
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Bootstrap membagi layar menjadi <strong>12 kolom</strong>. Anda bisa dengan mudah membagi sebuah baris (<code>.row</code>) ke dalam beberapa kolom (<code>.col</code>) yang otomatis menyesuaikan diri di layar HP atau Laptop.</p>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"container"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"row"</span><span class="tag">&gt;</span>
+    <span class="c">&lt;!-- Memakan 6 kolom di Laptop (md), 12 kolom di HP --&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"col-md-6"</span><span class="tag">&gt;</span> Kiri <span class="tag">&lt;/div&gt;</span>
+    
+    <span class="c">&lt;!-- Memakan 6 kolom di Laptop (md), 12 kolom di HP --&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"col-md-6"</span><span class="tag">&gt;</span> Kanan <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100">
+                        <h6 class="fw-bold mb-3 text-center">Hasil Preview Grid:</h6>
+                        <div class="container-fluid px-0">
+                            <div class="row g-2 text-center">
+                                <div class="col-6"><div class="bg-primary text-white p-3 rounded">col-md-6</div></div>
+                                <div class="col-6"><div class="bg-success text-white p-3 rounded">col-md-6</div></div>
+                                <div class="col-4"><div class="bg-warning text-dark p-2 rounded">col-4</div></div>
+                                <div class="col-4"><div class="bg-info text-dark p-2 rounded">col-4</div></div>
+                                <div class="col-4"><div class="bg-danger text-white p-2 rounded">col-4</div></div>
+                            </div>
+                        </div>
+                        <p class="small text-muted text-center mt-3 mb-0">Total selalu 12 kolom per baris (row).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Utilities (Margin, Padding, Colors) -->
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-bs">5</span> Class Utilities (Warna, Spasi, Teks)
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Tidak perlu lagi menulis <code>padding-top: 20px</code>. Bootstrap punya singkatan (utilities).</p>
+                    <ul class="list-unstyled mb-3">
+                        <li>📏 <strong>Spasi:</strong> <code>m</code> (margin), <code>p</code> (padding), <code>t/b/s/e</code> (top, bottom, start/kiri, end/kanan). Contoh: <code>mt-3</code>, <code>p-4</code>.</li>
+                        <li>🎨 <strong>Warna:</strong> <code>text-primary</code> (biru), <code>text-danger</code> (merah), <code>bg-success</code> (background hijau).</li>
+                        <li>✏️ <strong>Teks:</strong> <code>text-center</code>, <code>fw-bold</code> (font-weight).</li>
+                    </ul>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="val">"text-danger fw-bold mt-4 p-3 bg-light text-center"</span><span class="tag">&gt;</span>
+  Teks Merah, Tebal, Margin Atas 4, Padding 3, BG Terang.
+<span class="tag">&lt;/p&gt;</span></code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100 align-items-center justify-content-center text-center">
+                        <p class="text-danger fw-bold mt-4 p-3 bg-light text-center border rounded">
+                            Teks Merah, Tebal, Margin Atas 4, Padding 3, BG Terang.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Komponen (Tombol & Card) -->
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-bs">6</span> Komponen Siap Pakai (Buttons & Cards)
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Bootstrap menyediakan ratusan komponen UI modern yang tinggal *Copy-Paste*.</p>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="c">&lt;!-- Tombol --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="val">"btn btn-primary"</span><span class="tag">&gt;</span>Kirim<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="val">"btn btn-outline-danger"</span><span class="tag">&gt;</span>Batal<span class="tag">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- Kartu (Card) --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card shadow-sm"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card-body"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h5</span> <span class="attr">class</span>=<span class="val">"card-title"</span><span class="tag">&gt;</span>Judul Kartu<span class="tag">&lt;/h5&gt;</span>
+    <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="val">"card-text"</span><span class="tag">&gt;</span>Isi konten...<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100 align-items-center text-center p-4">
+                        <div class="mb-3">
+                            <button class="btn btn-primary">Kirim</button>
+                            <button class="btn btn-outline-danger">Batal</button>
+                        </div>
+                        <div class="card shadow-sm w-100 text-start">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Judul Kartu</h5>
+                                <p class="card-text text-muted mb-0">Isi konten kartu yang rapi berkat Bootstrap.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROYEK AKHIR / STUDI KASUS (Disembunyikan agar dipraktikkan bersama di kelas)
+        <h3 class="mb-4 mt-5 fw-bold text-center" style="color: var(--secondary);">Misi Implementasi Bootstrap</h3>
+        
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-bs">Proyek Akhir</span> Revamp UI dengan Framework
+            </div>
+            <div class="p-4">
+                <p class="text-muted mb-4">Mari kita mengubah kode Landing Page dan Form Registrasi yang dulunya menggunakan CSS Manual panjang, menjadi versi <strong>Bootstrap 5</strong> yang bersih, cepat, dan sepenuhnya <em>Mobile-Responsive</em>!</p>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <span style="font-size: 3rem;">🌐</span>
+                                </div>
+                                <h5 class="card-title fw-bold">Bootstrap Landing Page</h5>
+                                <p class="small text-muted">Menerapkan Navbar cerdas, Grid System untuk membagi fakultas, dan Footer elegan.</p>
+                                <a href="studi_kasus_lp_bs.html" target="_blank" class="btn btn-primary mt-3 w-100 fw-bold rounded-pill">Buka Proyek LP &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <span style="font-size: 3rem;">📝</span>
+                                </div>
+                                <h5 class="card-title fw-bold">Bootstrap Form PMB</h5>
+                                <p class="small text-muted">Menerapkan Form Controls, Form Grid, dan gaya validasi bawaan Bootstrap.</p>
+                                <a href="studi_kasus_registrasi_bs.html" target="_blank" class="btn btn-danger mt-3 w-100 fw-bold rounded-pill">Buka Proyek Form &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        -->
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between align-items-center border-top pt-4 mt-5">
+            <a href="materi_js.html" class="btn btn-outline-secondary rounded-pill px-4">&larr; Materi Sebelumnya: JavaScript Fundamental</a>
+            <a href="materi_konsepFE.html" class="btn btn-primary rounded-pill px-4">Materi Selanjutnya: Konsep Dasar FE & AI &rarr;</a>
+        </div>
+
+        <!-- Footer Copyright -->
+        <footer class="text-center py-4 mt-5 text-muted border-top">
+            <p class="mb-0">&copy; 2026 Universitas Nusa Mandiri. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <!-- JS Bootstrap untuk UI Modul -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fundamental JavaScript - Interaktivitas Web</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #f59e0b;      /* Yellow/Orange JS */
+            --secondary: #eab308;    /* Yellow JS */
+            --dark: #1c1917;         /* Very Dark Gray */
+            --light: #fffbeb;        /* Light Yellow Background */
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #292524 100%);
+            color: white;
+            padding: 5rem 0;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--secondary);
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Card Styling */
+        .materi-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            background: white;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .materi-header {
+            background-color: #fef3c7;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #fde68a;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Beautiful Code Block */
+        .code-window {
+            background: #1c1917;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+            height: 100%;
+        }
+        .code-window-header {
+            background: #292524;
+            padding: 8px 15px;
+            display: flex;
+            gap: 6px;
+        }
+        .mac-btn { width: 12px; height: 12px; border-radius: 50%; }
+        .mac-btn.red { background: #ef4444; }
+        .mac-btn.yellow { background: #f59e0b; }
+        .mac-btn.green { background: #10b981; }
+
+        pre {
+            margin: 0;
+            padding: 1.5rem;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        /* JS Highlighting Colors */
+        .kw { color: #f472b6; } /* Keyword (const, let, function) */
+        .fn { color: #38bdf8; } /* Function Name */
+        .str { color: #a3e635; } /* String */
+        .num { color: #facc15; } /* Number */
+        .c { color: #64748b; font-style: italic; } /* Comment */
+
+        /* Output Preview Box */
+        .preview-box {
+            padding: 1.5rem;
+            border: 2px dashed #fcd34d;
+            border-radius: 12px;
+            background: #ffffff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .badge-js {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: var(--primary);
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <div class="hero-section text-center">
+        <div class="container">
+            <div class="hero-icon">⚡</div>
+            <h1 class="display-4 fw-bold mb-3">JavaScript Fundamental</h1>
+            <p class="lead mb-0 text-light opacity-75">Memberikan Kehidupan dan Interaktivitas pada Halaman Web Anda</p>
+        </div>
+    </div>
+
+    <main class="container">
+        
+        <!-- 1. Konsep Dasar & Analogi -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-js">1</span> Analogi HTML, CSS, dan JS
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/js/js_intro.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <p class="mb-3">Jika kita mengibaratkan website sebagai sebuah <strong>Tubuh Manusia</strong>, maka perannya adalah sebagai berikut:</p>
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item bg-transparent px-0 border-0">🦴 <strong>HTML</strong> → <strong>Kerangka/Tulang</strong>. Menentukan struktur dasar tubuh.</li>
+                            <li class="list-group-item bg-transparent px-0 border-0">👗 <strong>CSS</strong> → <strong>Kulit & Pakaian</strong>. Menentukan warna, bentuk, dan penampilan visual.</li>
+                            <li class="list-group-item bg-transparent px-0 border-0">⚡ <strong>JavaScript (JS)</strong> → <strong>Otot & Sistem Saraf</strong>. Memungkinkan tubuh untuk <em>bergerak</em>, bereaksi terhadap sentuhan, dan berpikir.</li>
+                        </ul>
+                        <p class="text-muted">Tanpa JavaScript, website hanyalah dokumen statis (hanya bisa dibaca). Dengan JS, website menjadi sebuah Aplikasi yang interaktif (bisa merespon klik, animasi, mengirim data, dll).</p>
+                    </div>
+                    <div class="col-md-5 text-center">
+                        <img src="https://d2dkqamqz2k831.cloudfront.net/posts/338-1733217432633.jpg" alt="Analogi HTML CSS JS" class="img-fluid rounded border shadow-sm">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Sejarah Singkat -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-js">2</span> Sejarah Singkat JavaScript
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/js/js_history.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row align-items-center">
+                <div class="col-md-9 mb-3 mb-md-0">
+                    <p>JavaScript diciptakan oleh <strong>Brendan Eich</strong> pada tahun 1995 hanya dalam waktu <strong>10 hari</strong> saat ia bekerja di Netscape Communications. Awalnya bahasa ini diberi nama <em>Mocha</em>, kemudian berubah menjadi <em>LiveScript</em>, dan akhirnya <em>JavaScript</em> untuk memanfaatkan popularitas bahasa Java pada masa itu (padahal Java dan JavaScript adalah dua bahasa yang benar-benar berbeda!).</p>
+                    <p class="mb-0 text-muted">Kini, JavaScript tidak hanya berjalan di dalam browser (Front-End), tetapi juga bisa berjalan di server (Back-End) menggunakan teknologi bernama <strong>Node.js</strong>.</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <img src="brendan_eich.png" alt="Brendan Eich" class="img-fluid rounded-circle border shadow-sm" style="max-width: 150px;">
+                    <small class="text-muted mt-2 d-block fw-bold">Brendan Eich</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Cara Penulisan -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-js">3</span> Cara Menyisipkan JavaScript
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/js/js_whereto.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Sama seperti CSS, JS dapat ditulis langsung di dalam file HTML (Internal) menggunakan tag <code>&lt;script&gt;</code>, atau dipisah di file tersendiri (External) berakhiran <code>.js</code>.</p>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="c">&lt;!-- 1. Internal JS (Di dalam tag body/head) --&gt;</span>
+&lt;script&gt;
+  <span class="fn">alert</span>(<span class="str">"Halo, Selamat Datang!"</span>);
+&lt;/script&gt;
+
+<span class="c">&lt;!-- 2. External JS (Disarankan) --&gt;</span>
+<span class="c">&lt;!-- Letakkan di bagian paling bawah &lt;body&gt; --&gt;</span>
+&lt;script src=<span class="str">"script.js"</span>&gt;&lt;/script&gt;</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box text-center">
+                        <h6 class="text-muted fw-bold mb-3">Uji Coba Script:</h6>
+                        <button class="btn btn-warning fw-bold px-4 rounded-pill shadow-sm" onclick="alert('Ini adalah contoh fungsi alert() bawaan JavaScript!')">Klik Saya (Alert)</button>
+                        <p class="small text-muted mt-3">Tombol di atas menggunakan perintah <code>onclick="alert('Pesan...')"</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Variabel & Tipe Data -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-js">4</span> Variabel & Tipe Data
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/js/js_variables.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Variabel adalah "kotak" penyimpan data. Pada JS modern, kita menggunakan <code>let</code> (bisa diubah) dan <code>const</code> (tetap/konstan).</p>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="c">// Menggunakan let & const</span>
+<span class="kw">let</span> nama = <span class="str">"Budi"</span>;     <span class="c">// String (Teks)</span>
+<span class="kw">const</span> tahunLahir = <span class="num">2005</span>; <span class="c">// Number (Angka)</span>
+<span class="kw">let</span> isMahasiswa = <span class="kw">true</span>;  <span class="c">// Boolean (True/False)</span>
+
+<span class="c">// Array (Daftar Data)</span>
+<span class="kw">const</span> hobi = [<span class="str">"Coding"</span>, <span class="str">"Game"</span>, <span class="str">"Tidur"</span>];
+
+<span class="c">// Object (Data Kompleks dengan Properti)</span>
+<span class="kw">const</span> mhs = {
+  nama: <span class="str">"Siti"</span>,
+  ipk: <span class="num">3.8</span>
+};</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100 d-flex flex-column align-items-center justify-content-center text-center p-4">
+                        <h6 class="fw-bold mb-3">Output Konsol (F12 > Console)</h6>
+                        <p class="small text-muted">Untuk melihat hasil data, kita sering menggunakan <code>console.log(nama)</code> yang hanya muncul di <em>Developer Tools</em> browser Anda, sangat berguna untuk mencari *bug* (Debugging).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Pengkondisian (If-Else) -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-js">5</span> Pengkondisian (If-Else)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/js/js_if_else.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Membantu program "mengambil keputusan" berdasarkan suatu kondisi.</p>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="kw">let</span> nilai = <span class="num">85</span>;
+
+<span class="kw">if</span> (nilai >= <span class="num">80</span>) {
+  <span class="fn">console.log</span>(<span class="str">"Selamat, Anda Lulus!"</span>);
+} <span class="kw">else</span> {
+  <span class="fn">console.log</span>(<span class="str">"Maaf, Anda Mengulang."</span>);
+}</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100 d-flex flex-column align-items-center justify-content-center text-center p-4">
+                        <h6 class="fw-bold mb-2">Tes Logika:</h6>
+                        <button class="btn btn-outline-dark fw-bold btn-sm mb-2" onclick="let n=prompt('Masukkan Nilai (0-100):'); if(n>=80) alert('Lulus!'); else alert('Mengulang.');">Coba If-Else Sendiri</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Perulangan (Looping) -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-js">6</span> Perulangan (Looping)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/js/js_loop_for.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Digunakan untuk menjalankan perintah yang sama berulang kali secara otomatis (misal: <code>for</code> atau <code>while</code>).</p>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="c">// Menampilkan teks 5 kali</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">1</span>; i <= <span class="num">5</span>; i++) {
+  <span class="fn">console.log</span>(<span class="str">"Perulangan ke-"</span> + i);
+}</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100 d-flex flex-column align-items-center justify-content-center text-center p-4">
+                        <h6 class="fw-bold mb-2">Simulasi Loop:</h6>
+                        <div id="loopOutput" class="text-start bg-light p-2 rounded" style="width:100%; height:80px; overflow-y:auto; font-size:12px;"></div>
+                        <button class="btn btn-outline-dark fw-bold btn-sm mt-2" onclick="document.getElementById('loopOutput').innerHTML=''; for(let i=1;i<=5;i++){document.getElementById('loopOutput').innerHTML+='Baris ke-'+i+'<br>';}">Jalankan Loop</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Fungsi (Functions) -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-js">7</span> Fungsi (Functions)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/js/js_functions.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Blok kode yang dibungkus agar dapat digunakan berulang kali tanpa mengetik ulang. Ada versi standar (<code>function</code>) dan modern (<em>Arrow Function</em>).</p>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="c">// Fungsi Biasa</span>
+<span class="kw">function</span> <span class="fn">sapa</span>(nama) {
+  <span class="kw">return</span> <span class="str">"Halo, "</span> + nama;
+}
+
+<span class="c">// Arrow Function (Modern ES6)</span>
+<span class="kw">const</span> <span class="fn">tambah</span> = (a, b) => {
+  <span class="kw">return</span> a + b;
+};
+
+<span class="fn">alert</span>( <span class="fn">tambah</span>(<span class="num">5</span>, <span class="num">10</span>) ); <span class="c">// Hasil: 15</span></code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100 d-flex flex-column align-items-center justify-content-center text-center p-4">
+                        <h6 class="fw-bold mb-2">Fungsi Mesin Penjumlah:</h6>
+                        <button class="btn btn-outline-dark fw-bold btn-sm mb-2" onclick="let a=parseInt(prompt('Angka ke-1:')); let b=parseInt(prompt('Angka ke-2:')); if(!isNaN(a)&&!isNaN(b)) alert('Hasil: '+(a+b)); else alert('Bukan angka!');">Coba Fungsi Tambah</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Konsep Dasar (DOM & Event) -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-js">8</span> DOM (Document Object Model) & Events
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/js/js_htmldom.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3"><strong>DOM</strong> adalah cara JavaScript membaca dan memanipulasi struktur HTML Anda secara langsung berdasarkan <strong>Event</strong> (kejadian seperti klik, hover, atau mengetik).</p>
+                    <div class="code-window">
+                        <div class="code-window-header"><div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div></div>
+<pre><code><span class="c">// 1. Menangkap Elemen HTML</span>
+<span class="kw">const</span> judul = <span class="fn">document.getElementById</span>(<span class="str">'teksKu'</span>);
+<span class="kw">const</span> tombol = <span class="fn">document.getElementById</span>(<span class="str">'btnKu'</span>);
+
+<span class="c">// 2. Menambahkan Event Listener (Merespon Klik)</span>
+tombol.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, <span class="kw">function</span>() {
+  <span class="c">// 3. Mengubah Konten dan Style (CSS) via JS</span>
+  judul.innerHTML = <span class="str">"Teks Telah Berubah! 🚀"</span>;
+  judul.style.color = <span class="str">"red"</span>;
+});</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100 d-flex flex-column align-items-center justify-content-center text-center p-4">
+                        <h4 id="demoJudul" class="fw-bold mb-3">Saya adalah teks asli HTML</h4>
+                        <button id="demoBtn" class="btn btn-dark fw-bold px-4 rounded-pill shadow-sm">Ubah Teks di Atas via JS</button>
+                        <button id="demoReset" class="btn btn-outline-secondary btn-sm mt-3">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EVALUASI & PRAKTIK -->
+        <h3 class="mb-4 mt-5 fw-bold text-center">Evaluasi & Praktik Lanjutan</h3>
+
+        <!-- 5. KUIS -->
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-js">Kuis</span> Kuis Pemahaman JavaScript (10 Soal)
+            </div>
+            <div class="p-4">
+                <form onsubmit="event.preventDefault(); alert('Kuis JS berhasil dikirim!');">
+                    <div class="mb-4">
+                        <p class="fw-bold mb-2">1. Siapakah pencipta bahasa JavaScript?</p>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js1" id="js1a"><label class="form-check-label" for="js1a">Tim Berners-Lee</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js1" id="js1b"><label class="form-check-label" for="js1b">Brendan Eich</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js1" id="js1c"><label class="form-check-label" for="js1c">Håkon Wium Lie</label></div>
+                    </div>
+                    <div class="mb-4">
+                        <p class="fw-bold mb-2">2. Tag apa yang digunakan untuk menulis kode JavaScript di file HTML?</p>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js2" id="js2a"><label class="form-check-label" for="js2a">&lt;script&gt;</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js2" id="js2b"><label class="form-check-label" for="js2b">&lt;js&gt;</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js2" id="js2c"><label class="form-check-label" for="js2c">&lt;javascript&gt;</label></div>
+                    </div>
+                    <div class="mb-4">
+                        <p class="fw-bold mb-2">3. Fungsi apa yang digunakan untuk menampilkan kotak pesan popup peringatan di browser?</p>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js3" id="js3a"><label class="form-check-label" for="js3a">msg()</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js3" id="js3b"><label class="form-check-label" for="js3b">alert()</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js3" id="js3c"><label class="form-check-label" for="js3c">popup()</label></div>
+                    </div>
+                    <div class="mb-4">
+                        <p class="fw-bold mb-2">4. Kepanjangan dari DOM adalah...</p>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js4" id="js4a"><label class="form-check-label" for="js4a">Document Object Model</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js4" id="js4b"><label class="form-check-label" for="js4b">Data Object Management</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js4" id="js4c"><label class="form-check-label" for="js4c">Display Output Method</label></div>
+                    </div>
+                    <div class="mb-4">
+                        <p class="fw-bold mb-2">5. Metode mana yang digunakan untuk mencari elemen HTML berdasarkan ID-nya?</p>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js5" id="js5a"><label class="form-check-label" for="js5a">getElementById()</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js5" id="js5b"><label class="form-check-label" for="js5b">selectID()</label></div>
+                        <div class="form-check"><input class="form-check-input" type="radio" name="js5" id="js5c"><label class="form-check-label" for="js5c">queryID()</label></div>
+                    </div>
+                    <button type="submit" class="btn btn-warning mt-3 px-4 rounded-pill shadow-sm border-0 fw-bold">Kirim Jawaban Kuis</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- STUDI KASUS (Disembunyikan agar dipraktikkan bersama di kelas)
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-js">Studi Kasus</span> Latihan Implementasi JavaScript
+            </div>
+            <div class="p-4">
+                <p class="text-muted mb-4">Untuk melatih logika fundamental JavaScript, mari kita bangun dan pelajari 4 aplikasi mini & interaktif yang sangat berguna di dunia nyata:</p>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="text-white p-2 rounded me-3" style="width:40px; height:40px; display:flex; justify-content:center; align-items:center; background: var(--primary);">🧮</div>
+                                    <h5 class="card-title fw-bold mb-0">Studi Kasus 1: Kalkulator JS</h5>
+                                </div>
+                                <p class="card-text text-dark fw-medium"><strong>Logika Aritmatika</strong></p>
+                                <p class="small text-muted">Menerapkan konsep variabel, tipe data angka (Number), dan fungsi untuk melakukan operasi penjumlahan, pengurangan, perkalian, dan pembagian.</p>
+                                <a href="studi_kasus_js1.html" target="_blank" class="btn btn-warning btn-sm mt-3 w-100 rounded-pill fw-bold">Buka Kalkulator JS &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="text-white p-2 rounded me-3" style="width:40px; height:40px; display:flex; justify-content:center; align-items:center; background: #ef4444;">📝</div>
+                                    <h5 class="card-title fw-bold mb-0">Studi Kasus 2: To-Do List</h5>
+                                </div>
+                                <p class="card-text text-dark fw-medium"><strong>Manipulasi DOM Kompleks</strong></p>
+                                <p class="small text-muted">Membuat aplikasi catatan daftar tugas harian. Mempelajari cara JS membuat elemen HTML baru, mencoret teks, hingga menghapus elemen dari halaman.</p>
+                                <a href="studi_kasus_js2.html" target="_blank" class="btn btn-danger btn-sm mt-3 w-100 rounded-pill fw-bold">Buka To-Do List JS &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="text-white p-2 rounded me-3" style="width:40px; height:40px; display:flex; justify-content:center; align-items:center; background: #3b82f6;">🏢</div>
+                                    <h5 class="card-title fw-bold mb-0" style="color: #3b82f6;">Studi Kasus 3: JS Landing Page</h5>
+                                </div>
+                                <p class="card-text text-dark fw-medium"><strong>Interaktivitas Halaman Depan</strong></p>
+                                <p class="small text-muted">Belajar menerapkan interaktivitas pada Landing Page Kampus seperti dialog konfirmasi pendaftaran mahasiswa baru dan toggle mode gelap (Dark Mode).</p>
+                                <a href="studi_kasus_lp_js.html" target="_blank" class="btn btn-primary btn-sm mt-3 w-100 rounded-pill fw-bold" style="background-color: #3b82f6; border-color: #3b82f6;">Buka JS Landing Page &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="text-white p-2 rounded me-3" style="width:40px; height:40px; display:flex; justify-content:center; align-items:center; background: #10b981;">📋</div>
+                                    <h5 class="card-title fw-bold mb-0" style="color: #10b981;">Studi Kasus 4: JS Form Registrasi</h5>
+                                </div>
+                                <p class="card-text text-dark fw-medium"><strong>Validasi Form Interaktif</strong></p>
+                                <p class="small text-muted">Belajar melakukan validasi input formulir secara langsung menggunakan JS, memproses data pendaftaran, dan menampilkan ringkasan data pendaftar.</p>
+                                <a href="studi_kasus_registrasi_js.html" target="_blank" class="btn btn-success btn-sm mt-3 w-100 rounded-pill fw-bold" style="background-color: #10b981; border-color: #10b981;">Buka JS Form Registrasi &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        -->
+
+        <!-- TUGAS INDIVIDU (Disembunyikan agar audiens mengerjakan secara mandiri)
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-js">Tugas Individu</span> Eksplorasi Mini-Project JavaScript
+            </div>
+            <div class="p-4">
+                <p>Silakan buka ketiga file contoh di bawah ini. Tugas Anda adalah <strong>mempelajari, mencontoh, dan mencoba memodifikasi fungsi JavaScript</strong> yang ada di dalamnya. Setiap file melatih algoritma dan fungsi bawaan JS yang berbeda:</p>
+                
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="duplikat_js1.html" target="_blank" class="btn btn-light border shadow-sm d-flex flex-column align-items-center justify-content-center p-3 text-decoration-none" style="flex:1; min-width: 200px; border-radius: 15px; transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <span class="fs-1 mb-2">⏱️</span>
+                        <span class="fw-bold text-dark">JS Duplikasi 1</span>
+                        <span class="small text-muted">Jam Digital Real-time</span>
+                    </a>
+                    <a href="duplikat_js2.html" target="_blank" class="btn btn-light border shadow-sm d-flex flex-column align-items-center justify-content-center p-3 text-decoration-none" style="flex:1; min-width: 200px; border-radius: 15px; transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <span class="fs-1 mb-2">🎨</span>
+                        <span class="fw-bold text-dark">JS Duplikasi 2</span>
+                        <span class="small text-muted">Generator Warna Acak</span>
+                    </a>
+                    <a href="duplikat_js3.html" target="_blank" class="btn btn-light border shadow-sm d-flex flex-column align-items-center justify-content-center p-3 text-decoration-none" style="flex:1; min-width: 200px; border-radius: 15px; transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <span class="fs-1 mb-2">✌️</span>
+                        <span class="fw-bold text-dark">JS Duplikasi 3</span>
+                        <span class="small text-muted">Game Suit Dasar</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        -->
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between align-items-center border-top pt-4 mt-5">
+            <a href="materi_css.html" class="btn btn-outline-secondary rounded-pill px-4">&larr; Materi Sebelumnya: Fundamental CSS3</a>
+            <a href="materi_bootstrap.html" class="btn btn-primary rounded-pill px-4">Materi Selanjutnya: Bootstrap Framework &rarr;</a>
+        </div>
+
+        <!-- Footer Copyright -->
+        <footer class="text-center py-4 mt-5 text-muted border-top">
+            <p class="mb-0">&copy; 2026 Universitas Nusa Mandiri. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <!-- JS Untuk Modul Ini Sendiri (Demo) -->
+    <script>
+        // Script untuk Demo Modul
+        document.getElementById('demoBtn').addEventListener('click', function() {
+            const judul = document.getElementById('demoJudul');
+            judul.innerHTML = "Teks Telah Berubah! 🚀";
+            judul.style.color = "#ef4444"; // merah
+        });
+
+        document.getElementById('demoReset').addEventListener('click', function() {
+            const judul = document.getElementById('demoJudul');
+            judul.innerHTML = "Saya adalah teks asli HTML";
+            judul.style.color = "#1c1917"; // kembali gelap
+        });
+    </script>
+</body>
+</html>

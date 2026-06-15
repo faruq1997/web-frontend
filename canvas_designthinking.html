@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lembar Kerja - Design Thinking Canvas</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            /* Design Thinking Colors */
+            --empathize: #3b82f6; /* Blue */
+            --define: #f59e0b;    /* Orange */
+            --ideate: #ec4899;    /* Pink */
+            --prototype: #10b981; /* Green */
+            --test: #8b5cf6;      /* Purple */
+            
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem 0;
+        }
+
+        .canvas-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .board-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Base Canvas Box */
+        .canvas-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border-top: 6px solid transparent;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .canvas-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .canvas-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Specific Stages */
+        .box-empathize { grid-column: span 4; border-top-color: var(--empathize); }
+        .box-define    { grid-column: span 4; border-top-color: var(--define); }
+        .box-ideate    { grid-column: span 4; border-top-color: var(--ideate); }
+        .box-prototype { grid-column: span 8; border-top-color: var(--prototype); min-height: 400px; }
+        .box-test      { grid-column: span 4; border-top-color: var(--test); min-height: 400px; }
+
+        .box-empathize .canvas-title { color: var(--empathize); }
+        .box-define .canvas-title    { color: var(--define); }
+        .box-ideate .canvas-title    { color: var(--ideate); }
+        .box-prototype .canvas-title { color: var(--prototype); }
+        .box-test .canvas-title      { color: var(--test); }
+
+        /* Writing Areas (Textareas) for Digital Input or Printable Empty Space */
+        .input-area {
+            flex-grow: 1;
+            background-color: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 1rem;
+            resize: none;
+            width: 100%;
+            font-family: inherit;
+            color: #475569;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .input-area:focus {
+            border-color: #94a3b8;
+            border-style: solid;
+        }
+
+        /* Helper Text */
+        .helper-text {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 0.75rem;
+            font-weight: 300;
+        }
+
+        /* Grid Background for Prototype Sketch Area */
+        .sketch-area {
+            background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-color: #f8fafc;
+        }
+
+        @media print {
+            body { padding: 0; background: white; }
+            .canvas-header { color: black; background: white; border: 2px solid black; box-shadow: none; }
+            .canvas-box { break-inside: avoid; border: 2px solid #e2e8f0; box-shadow: none !important; }
+            .input-area { border-color: #e2e8f0; background: transparent; }
+            .sketch-area { background-color: transparent; }
+        }
+
+        @media (max-width: 992px) {
+            .box-empathize, .box-define, .box-ideate, .box-prototype, .box-test {
+                grid-column: span 12;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid px-4">
+        <!-- Header -->
+        <header class="canvas-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <div class="mb-2">
+                    <a href="materi_konsepFE.html" class="btn btn-sm btn-outline-light rounded-pill px-3"><i class="bi bi-arrow-left me-1"></i> Kembali ke Materi</a>
+                    <a href="index.html" class="btn btn-sm btn-outline-light rounded-pill px-3 ms-2"><i class="bi bi-grid-fill me-1"></i> Dashboard</a>
+                </div>
+                <h1 class="h3 fw-bold mb-1">Visual Design Thinking Canvas</h1>
+                <p class="mb-0 fw-light text-white-50">Lembar kerja UI/UX. Isi kotak di bawah ini untuk mematangkan konsep antarmuka sebelum koding.</p>
+            </div>
+            <div class="text-end d-none d-md-block">
+                <div class="fw-bold">Nama Tim / Peserta:</div>
+                <div class="border-bottom border-light mt-2" style="width: 250px; height: 20px;"></div>
+            </div>
+        </header>
+
+        <!-- Diagram Referensi Design Thinking -->
+        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 text-center">
+            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-diagram-3-fill me-2"></i> Diagram Referensi Proses Design Thinking</h5>
+            <div class="d-flex flex-column align-items-center justify-content-center">
+                <a href="design_thinking.png" target="_blank" title="Klik untuk membuka gambar ukuran penuh">
+                    <img src="design_thinking.png" alt="Proses Design Thinking" class="img-fluid rounded-3 shadow-sm border" style="max-height: 280px; object-fit: contain; cursor: zoom-in;">
+                </a>
+                <a href="design_thinking.png" target="_blank" class="btn btn-outline-primary btn-sm mt-3 rounded-pill px-3">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Buka Gambar Ukuran Penuh
+                </a>
+            </div>
+        </div>
+
+        <!-- Canvas Grid -->
+        <main class="board-container">
+            
+            <!-- 1. EMPATHIZE -->
+            <section class="canvas-box box-empathize">
+                <h2 class="canvas-title"><i class="bi bi-person-heart"></i> 1. Empathize</h2>
+                <p class="helper-text">Siapa yang akan memakai web ini? Apa masalah dan tujuan utama mereka?</p>
+                <textarea class="input-area" placeholder="- User: Mahasiswa yang mencari info...&#10;- Kesulitan: Web lama lambat...&#10;- Harapan: Ingin akses cepat dari HP..."></textarea>
+            </section>
+
+            <!-- 2. DEFINE -->
+            <section class="canvas-box box-define">
+                <h2 class="canvas-title"><i class="bi bi-bullseye"></i> 2. Define</h2>
+                <p class="helper-text">Fokuskan pada satu masalah utama yang ingin diselesaikan oleh desain web kita.</p>
+                <textarea class="input-area" placeholder="Pernyataan Masalah (Problem Statement):&#10;&#10;Contoh: 'Pengguna butuh cara cepat untuk mencari data dari halaman Dashboard karena...'"></textarea>
+            </section>
+
+            <!-- 3. IDEATE -->
+            <section class="canvas-box box-ideate">
+                <h2 class="canvas-title"><i class="bi bi-lightbulb"></i> 3. Ideate</h2>
+                <p class="helper-text">Tuliskan ide fitur atau komponen UI (contoh: Tombol besar di tengah, Dark mode).</p>
+                <textarea class="input-area" placeholder="Ide Komponen UI:&#10;1. Hero Banner dengan ilustrasi 3D&#10;2. Card layout untuk daftar fitur&#10;3. Tabel data dengan fitur filter..."></textarea>
+            </section>
+
+            <!-- 4. PROTOTYPE (Large sketch area) -->
+            <section class="canvas-box box-prototype">
+                <h2 class="canvas-title"><i class="bi bi-pen"></i> 4. Prototype (Visual Wireframe)</h2>
+                <p class="helper-text">Gambarkan tata letak (layout) kasar halaman utama. Tentukan letak Header, Navigasi, Hero Section, dan Footer.</p>
+                <div class="input-area sketch-area d-flex align-items-center justify-content-center text-muted">
+                    <span class="bg-white px-3 py-1 rounded-pill shadow-sm border"><i class="bi bi-pencil-square me-2"></i> Area Sketsa (Print atau gunakan pen tablet)</span>
+                </div>
+            </section>
+
+            <!-- 5. TEST -->
+            <section class="canvas-box box-test">
+                <h2 class="canvas-title"><i class="bi bi-check2-circle"></i> 5. Test (Feedback)</h2>
+                <p class="helper-text">Apa kata orang tentang purwarupa ini? Catat perbaikan apa yang perlu dilakukan.</p>
+                <textarea class="input-area" placeholder="Komentar Teman/Instruktur:&#10;&#10;1. Warna tombol kurang kontras...&#10;2. Tulisan judul kebesaran...&#10;&#10;Rencana Perbaikan: ..."></textarea>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fundamental CSS - Sintaks & Konsep Dasar</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            /* Blue */
+            --secondary: #0ea5e9;
+            /* Light Blue / CSS3 Color */
+            --dark: #0f172a;
+            /* Slate */
+            --light: #f8fafc;
+            /* Light Slate */
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 5rem 0;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--secondary);
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Card Styling */
+        .materi-card {
+            border: none;
+            border-radius: 20px;
+            /* Horizontal Offset, Vertical Offset, Blur Radius, Spread Radius, Color (dalam bentuk RGBA [Alpha=Opacity, nilai 0.0-1.0], semakin mendekati 1.0 maka semakin pekat/jelas bayangannya) */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            background: white;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .materi-header {
+            background-color: #f1f5f9;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Beautiful Code Block */
+        .code-window {
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+            height: 100%;
+        }
+
+        .code-window-header {
+            background: #1e293b;
+            padding: 8px 15px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .mac-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .mac-btn.red {
+            background: #ef4444;
+        }
+
+        .mac-btn.yellow {
+            background: #f59e0b;
+        }
+
+        .mac-btn.green {
+            background: #10b981;
+        }
+
+        pre {
+            margin: 0;
+            padding: 1.5rem;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        /* HTML Highlighting Colors */
+        .t {
+            color: #f472b6;
+        }
+
+        /* Tag */
+        .a {
+            color: #38bdf8;
+        }
+
+        /* Attribute */
+        .s {
+            color: #a3e635;
+        }
+
+        /* String */
+
+        /* CSS Highlighting Colors */
+        .sel {
+            color: #facc15;
+        }
+
+        /* Selector */
+        .prop {
+            color: #38bdf8;
+        }
+
+        /* Property */
+        .val {
+            color: #f472b6;
+        }
+
+        /* Value */
+        .num {
+            color: #a3e635;
+        }
+
+        /* Number/Unit */
+        .c {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        /* Comment */
+
+        /* Output Preview Box */
+        .preview-box {
+            padding: 1.5rem;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #ffffff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge-css {
+            background-color: rgba(14, 165, 233, 0.1);
+            color: var(--secondary);
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+
+        .box-model-demo {
+            background: #f1f5f9;
+            border: 5px solid #0ea5e9;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #334155;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero-section text-center">
+        <div class="container relative z-1">
+            <div class="hero-icon">🎨</div>
+            <h1 class="display-4 fw-bold mb-3">Fundamental CSS3</h1>
+            <p class="lead fw-light opacity-75 mx-auto" style="max-width: 600px;">
+                Pelajari cara menghias dan mengatur tata letak HTML menggunakan CSS (Cascading Style Sheets). Mulai dari
+                cara penyisipan hingga properti populer.
+            </p>
+        </div>
+    </header>
+
+    <main class="container pb-5">
+
+        <!-- TEORI DASAR CSS -->
+        <div class="materi-card" id="teori">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-css">Teori Dasar</span> Pengenalan CSS
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/css/css_intro.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4">
+                <h5 class="fw-bold text-primary">1. Apa Itu CSS?</h5>
+                <p><strong>CSS (Cascading Style Sheets)</strong> adalah bahasa yang digunakan untuk <strong>menghias dan
+                        mengatur tampilan</strong> elemen HTML di halaman web. Jika HTML adalah struktur/kerangka rumah,
+                    maka CSS adalah cat dinding, dekorasi interior, dan tata letak furniturnya.</p>
+                <p><strong>Fungsi utama CSS:</strong></p>
+                <ul>
+                    <li>Mengubah warna teks, latar belakang, dan font.</li>
+                    <li>Mengatur tata letak (layout) halaman: posisi, ukuran, jarak antar elemen.</li>
+                    <li>Membuat tampilan responsif (menyesuaikan layar HP, tablet, desktop).</li>
+                    <li>Menambahkan animasi, transisi, dan efek visual.</li>
+                </ul>
+
+                <h5 class="fw-bold text-primary mt-4">2. Analogi HTML, CSS, dan JavaScript</h5>
+                <p>Untuk memahami peran masing-masing teknologi web, perhatikan analogi berikut:</p>
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-6 text-center mb-3 mb-md-0">
+                        <img src="analogi1-htmlcssjs.png" alt="Analogi HTML CSS JS"
+                            class="img-fluid rounded border shadow-sm" style="max-height: 280px;">
+                        <p class="small text-muted mt-2"><em>Analogi peran HTML, CSS, dan JavaScript</em></p>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <img src="https://d2dkqamqz2k831.cloudfront.net/posts/338-1733217432633.jpg"
+                            alt="Analogi HTML CSS JS - Mobil" class="img-fluid rounded border shadow-sm"
+                            style="max-height: 280px;">
+                        <p class="small text-muted mt-2"><em>HTML = Kerangka, CSS = Tampilan, JS = Fungsi</em></p>
+                    </div>
+                </div>
+                <div class="bg-light p-3 rounded border my-3">
+                    <ul class="mb-0">
+                        <li><strong>HTML</strong> → Struktur / Kerangka (tulang, pondasi rumah, bodi mobil)</li>
+                        <li><strong>CSS</strong> → Tampilan / Dekorasi (kulit, cat dinding, warna mobil)</li>
+                        <li><strong>JavaScript</strong> → Perilaku / Interaksi (otot, sistem listrik, mesin mobil)</li>
+                    </ul>
+                </div>
+
+                <h5 class="fw-bold text-primary mt-4">3. Sejarah Singkat CSS</h5>
+                <div class="row align-items-center mb-4 mt-3">
+                    <div class="col-md-3 text-center mb-3 mb-md-0">
+                        <img src="hakon-wium-lie.png" alt="Håkon Wium Lie" class="img-fluid rounded border shadow-sm"
+                            style="max-height: 180px;">
+                    </div>
+                    <div class="col-md-9">
+                        <p>CSS pertama kali diusulkan oleh <strong>Håkon Wium Lie</strong> pada 10 Oktober 1994. Saat
+                            itu, ia bekerja bersama <strong>Tim Berners-Lee</strong> (pencipta HTML) di CERN. HTML pada
+                            awalnya diciptakan oleh Tim Berners-Lee hanya untuk mendeskripsikan <em>struktur</em> dari
+                            sebuah dokumen, bukan untuk mengatur tampilannya. Namun seiring berkembangnya web, para
+                            developer mulai menambahkan tag presentasi (seperti <code>&lt;font&gt;</code>) langsung ke
+                            dalam HTML, yang membuat kode menjadi sangat rumit dan sulit dikelola.</p>
+                        <p class="mb-0">Untuk memecahkan masalah ini, Håkon Wium Lie merancang konsep Cascading Style
+                            Sheets dengan tujuan utama: <strong>memisahkan konten/struktur (HTML) dari desain visual
+                                (CSS)</strong>. CSS kemudian diadopsi dan dirilis secara resmi sebagai
+                            <strong>CSS1</strong> oleh W3C pada tahun 1996. Kini, kita menggunakan <strong>CSS3</strong>
+                            yang terus diperbarui dengan modul-modul canggih seperti Flexbox, Grid, animasi, dan desain
+                            responsif.</p>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold text-primary mt-4">4. Sintaks Dasar CSS</h5>
+                <p>Setiap aturan CSS terdiri dari <strong>Selector</strong> (elemen yang dituju),
+                    <strong>Property</strong> (aspek yang diubah), dan <strong>Value</strong> (nilai perubahannya).</p>
+                <div class="bg-light p-3 rounded border text-center my-3"
+                    style="font-family: monospace; font-size: 1.1rem;">
+                    <span style="color:#facc15; font-weight:bold;">selector</span> { <span
+                        style="color:#38bdf8;">property</span>: <span style="color:#f472b6;">value</span>; }
+                </div>
+                <p>Contoh: <code>h1 { color: blue; font-size: 24px; }</code> — artinya semua tag <code>&lt;h1&gt;</code>
+                    akan berwarna biru dengan ukuran huruf 24 piksel.</p>
+            </div>
+        </div>
+
+        <!-- 1. 3 Cara Penulisan CSS -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-css">1</span> 3 Cara Menyisipkan CSS ke HTML
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/css/css_howto.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4">
+                <p class="text-muted">CSS dapat ditulis dengan 3 metode berbeda. Metode <strong>External</strong> adalah
+                    praktik terbaik yang selalu digunakan di industri (seperti pada Bootstrap/Tailwind).</p>
+
+                <div class="row mt-4">
+                    <!-- Inline CSS -->
+                    <div class="col-md-4 mb-4">
+                        <h5 class="fw-bold text-primary">A. Inline CSS</h5>
+                        <p class="small text-muted mb-2">Langsung disisipkan di dalam atribut tag HTML.</p>
+                        <div class="code-window">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div>
+                                <div class="mac-btn yellow"></div>
+                                <div class="mac-btn green"></div>
+                            </div>
+                            <pre><code><span class="c">&lt;!-- Atribut 'style' --&gt;</span>
+<span class="t">&lt;h1</span> <span class="a">style=</span><span class="s">"<span class="prop">color</span>: <span class="val">red</span>;"</span><span class="t">&gt;</span>
+  Halo Dunia
+<span class="t">&lt;/h1&gt;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Internal CSS -->
+                    <div class="col-md-4 mb-4">
+                        <h5 class="fw-bold text-primary">B. Internal CSS</h5>
+                        <p class="small text-muted mb-2">Ditulis di dalam tag <code>&lt;style&gt;</code> di dalam
+                            <code>&lt;head&gt;</code>.</p>
+                        <div class="code-window">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div>
+                                <div class="mac-btn yellow"></div>
+                                <div class="mac-btn green"></div>
+                            </div>
+                            <pre><code><span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;style&gt;</span>
+    <span class="sel">h1</span> {
+      <span class="prop">color</span>: <span class="val">blue</span>;
+    }
+  <span class="t">&lt;/style&gt;</span>
+<span class="t">&lt;/head&gt;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <!-- External CSS -->
+                    <div class="col-md-4 mb-4">
+                        <h5 class="fw-bold text-primary">C. External CSS (Terbaik)</h5>
+                        <p class="small text-muted mb-2">Disimpan di file terpisah (contoh: <code>style.css</code>).</p>
+                        <div class="code-window">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div>
+                                <div class="mac-btn yellow"></div>
+                                <div class="mac-btn green"></div>
+                            </div>
+                            <pre><code><span class="c">&lt;!-- Hubungkan via tag &lt;link&gt; --&gt;</span>
+<span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;link</span> <span class="a">rel=</span><span class="s">"stylesheet"</span> <span class="a">href=</span><span class="s">"style.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;/head&gt;</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Selectors (Class vs ID) -->
+        <div class="row">
+            <div class="col-lg-12 mb-4">
+                <div class="materi-card h-100">
+                    <div class="materi-header justify-content-between">
+                        <div class="d-flex align-items-center gap-2"><span class="badge-css">2</span> CSS Selectors (Class & ID)</div>
+                        <small class="fw-normal"><a href="https://www.w3schools.com/css/css_selectors.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+                    </div>
+                    <div class="p-4 row">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <p class="text-muted mb-3"><strong>Selector</strong> adalah cara kita "menunjuk" elemen HTML
+                                mana yang ingin dihias.</p>
+                            <div class="code-window">
+                                <div class="code-window-header">
+                                    <div class="mac-btn red"></div>
+                                    <div class="mac-btn yellow"></div>
+                                    <div class="mac-btn green"></div>
+                                </div>
+                                <pre><code><span class="c">/* 1. Tag Selector (Berlaku untuk SEMUA tag p) */</span>
+<span class="sel">p</span> {
+  <span class="prop">color</span>: <span class="val">gray</span>;
+}
+
+<span class="c">/* 2. Class Selector (Pakai titik '.') */</span>
+<span class="c">/* Bisa digunakan BANYAK KALI di HTML */</span>
+<span class="sel">.tombol-merah</span> {
+  <span class="prop">background-color</span>: <span class="val">red</span>;
+  <span class="prop">color</span>: <span class="val">white</span>;
+}
+<span class="c">/* 3. ID Selector (Pakai pagar '#') */</span>
+<span class="c">/* Hanya boleh HANYA ADA 1 di setiap halaman */</span>
+<span class="sel">#header-utama</span> {
+  <span class="prop">font-size</span>: <span class="num">24px</span>;
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="preview-box">
+                                <h6 class="text-muted fw-bold border-bottom pb-2 mb-3">Cara memanggilnya di HTML:</h6>
+                                <pre
+                                    style="background:transparent; padding:0; font-size:1rem;"><code><span class="c">&lt;!-- Memanggil Class --&gt;</span>
+<span class="t">&lt;button</span> <span class="a">class=</span><span class="s">"tombol-merah"</span><span class="t">&gt;</span>Klik<span class="t">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- Memanggil ID --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">id=</span><span class="s">"header-utama"</span><span class="t">&gt;</span>...<span class="t">&lt;/div&gt;</span></code></pre>
+
+                                <div class="mt-4 border-top pt-3">
+                                    <button
+                                        style="background-color: red; color: white; border: none; padding: 8px 16px; border-radius: 4px;">Klik</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. CSS Box Model -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="materi-card h-100">
+                    <div class="materi-header justify-content-between">
+                        <div class="d-flex align-items-center gap-2"><span class="badge-css">3</span> Margin vs Padding (Box Model)</div>
+                        <small class="fw-normal"><a href="https://www.w3schools.com/css/css_boxmodel.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-muted small mb-2">Ini konsep terpenting! Setiap elemen di web adalah sebuah kotak
+                            (Box).</p>
+                        <div class="code-window mb-4">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div>
+                                <div class="mac-btn yellow"></div>
+                                <div class="mac-btn green"></div>
+                            </div>
+                            <pre><code><span class="sel">.kotak</span> {
+  <span class="c">/* PADDING: Jarak isi teks ke garis batas (Ke Dalam) */</span>
+  <span class="prop">padding</span>: <span class="num">20px</span>;
+  
+  <span class="c">/* BORDER: Garis batas kotak */</span>
+  <span class="prop">border</span>: <span class="num">5px</span> <span class="val">solid</span> <span class="val">blue</span>;
+  
+  <span class="c">/* MARGIN: Jarak kotak ini dengan kotak lainnya (Ke Luar) */</span>
+  <span class="prop">margin</span>: <span class="num">10px</span>;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Demo of Box Model -->
+            <div class="col-lg-6 mb-4">
+                <div class="materi-card h-100">
+                    <div class="materi-header"><span class="badge-css">👁️</span> Visualisasi Margin & Padding</div>
+                    <div class="p-4 d-flex align-items-center justify-content-center" style="background:#f8fafc;">
+                        <!-- Margin Wrapper -->
+                        <div
+                            style="background: rgba(245, 158, 11, 0.2); padding: 10px; border: 1px dashed #f59e0b; position:relative; width:100%;">
+                            <span class="small fw-bold" style="color: #d97706; position:absolute; top:-22px;">MARGIN
+                                (Area Luar)</span>
+                            <!-- Border & Background -->
+                            <div style="background: #e2e8f0; border: 5px solid #3b82f6; position:relative;">
+                                <span class="small fw-bold"
+                                    style="color: #2563eb; position:absolute; top:-25px;">BORDER</span>
+                                <!-- Padding Wrapper -->
+                                <div
+                                    style="background: rgba(16, 185, 129, 0.2); padding: 20px; border: 1px dashed #10b981; position:relative;">
+                                    <span class="small fw-bold"
+                                        style="color: #059669; position:absolute; top:2px; left:5px;">PADDING (Area
+                                        Dalam)</span>
+                                    <!-- Content -->
+                                    <div
+                                        style="background: white; padding: 15px; text-align: center; border: 1px solid #cbd5e1;">
+                                        <strong>ISI KONTEN (Teks/Gambar)</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Properti Visual Populer -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-css">4</span> Properti Populer & Nilai (Values)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/css/default.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <div class="code-window">
+                        <div class="code-window-header">
+                            <div class="mac-btn red"></div>
+                            <div class="mac-btn yellow"></div>
+                            <div class="mac-btn green"></div>
+                        </div>
+                        <pre><code><span class="sel">.kartu-cantik</span> {
+  <span class="c">/* Mengubah Warna Latar Belakang */</span>
+  <span class="prop">background-color</span>: <span class="val">#1e293b</span>;
+  
+  <span class="c">/* Mengubah Warna Teks */</span>
+  <span class="prop">color</span>: <span class="val">white</span>;
+  
+  <span class="c">/* Membuat sudut melengkung */</span>
+  <span class="prop">border-radius</span>: <span class="num">16px</span>;
+  
+  <span class="c">/* Memberikan bayangan (Shadow) */</span>
+  <span class="prop">box-shadow</span>: <span class="num">0 10px 15px rgba(0,0,0,0.1)</span>;
+  
+  <span class="c">/* Jarak Dalam */</span>
+  <span class="prop">padding</span>: <span class="num">20px</span>;
+  
+  <span class="c">/* Teks Rata Tengah */</span>
+  <span class="prop">text-align</span>: <span class="val">center</span>;
+}</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <p class="text-muted mb-3">Hasil dari kode CSS di samping:</p>
+                    <div
+                        style="background-color: #1e293b; color: white; border-radius: 16px; box-shadow: 0 10px 15px rgba(0,0,0,0.3); padding: 20px; text-align: center; max-width: 300px; margin: 0 auto;">
+                        <h4 class="fw-bold mb-2">Ini Kartu Cantik</h4>
+                        <p class="mb-0 text-white-50 small">Elemen ini memanfaatkan background-color, border-radius, dan
+                            box-shadow.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Satuan (Units) di CSS -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-css">5</span> Satuan Ukuran di CSS (Units)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/css/css_units.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4">
+                <p class="text-muted">CSS menggunakan berbagai satuan untuk mengatur ukuran. Memahami perbedaannya
+                    sangat penting untuk membuat layout responsif.</p>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <h6 class="fw-bold">Satuan Absolut (Ukuran Tetap)</h6>
+                        <table class="table table-sm table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Satuan</th>
+                                    <th>Keterangan</th>
+                                    <th>Contoh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>px</code></td>
+                                    <td>Pixel — ukuran pasti di layar</td>
+                                    <td><code>font-size: 16px;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>pt</code></td>
+                                    <td>Point — biasa untuk cetak</td>
+                                    <td><code>font-size: 12pt;</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="fw-bold">Satuan Relatif (Ukuran Fleksibel)</h6>
+                        <table class="table table-sm table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Satuan</th>
+                                    <th>Keterangan</th>
+                                    <th>Contoh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>%</code></td>
+                                    <td>Persentase dari elemen induk</td>
+                                    <td><code>width: 50%;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>em</code></td>
+                                    <td>Relatif terhadap font-size induk</td>
+                                    <td><code>padding: 2em;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>rem</code></td>
+                                    <td>Relatif terhadap font-size root (&lt;html&gt;)</td>
+                                    <td><code>margin: 1.5rem;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>vh</code></td>
+                                    <td>1% dari tinggi viewport (layar)</td>
+                                    <td><code>height: 100vh;</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>vw</code></td>
+                                    <td>1% dari lebar viewport (layar)</td>
+                                    <td><code>width: 100vw;</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="text-muted small mb-4"><strong>Tips:</strong> Gunakan <code>rem</code> untuk font-size dan
+                    <code>%</code> atau <code>vw/vh</code> untuk layout agar tampilan responsif di berbagai perangkat.
+                </p>
+
+                <div class="row border-top pt-4">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <h6 class="fw-bold mb-3">Contoh Kode CSS Satuan:</h6>
+                        <div class="code-window">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                            </div>
+                            <pre><code><span class="c">/* Contoh penggunaan satuan */</span>
+<span class="sel">.box-px</span> { 
+  <span class="prop">width</span>: <span class="num">150px</span>; <span class="c">/* Tetap (Absolut) */</span>
+} 
+<span class="sel">.box-persen</span> { 
+  <span class="prop">width</span>: <span class="num">75%</span>; <span class="c">/* 75% dari lebar induk */</span>
+} 
+<span class="sel">.box-vw</span> { 
+  <span class="prop">width</span>: <span class="num">10vw</span>; <span class="c">/* 10% lebar layar */</span>
+}
+<span class="sel">.text-rem</span> { 
+  <span class="prop">font-size</span>: <span class="num">1.5rem</span>; <span class="c">/* 1.5x ukuran font root */</span>
+}
+<span class="sel">.text-em</span> { 
+  <span class="prop">font-size</span>: <span class="num">1.5em</span>; <span class="c">/* 1.5x ukuran font induk */</span>
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold mb-3">Demo Visual Perbandingan:</h6>
+                        <div class="preview-box border p-3 rounded" style="background: #fafafa; font-size: 16px;">
+                            <div class="mb-3">
+                                <span class="badge bg-secondary mb-1">px (Pixel)</span>
+                                <div style="background: #ef4444; width: 150px; height: 24px; color: white; font-size: 12px; padding: 2px 10px; border-radius: 6px; display: flex; align-items: center;">Lebar: 150px (Tetap)</div>
+                            </div>
+                            <div class="mb-3">
+                                <span class="badge bg-secondary mb-1">% (Persen)</span>
+                                <div style="background: #3b82f6; width: 75%; height: 24px; color: white; font-size: 12px; padding: 2px 10px; border-radius: 6px; display: flex; align-items: center;">Lebar: 75% (Relatif terhadap box ini)</div>
+                            </div>
+                            <div class="mb-1">
+                                <span class="badge bg-secondary mb-1">rem vs em (Ukuran Teks)</span>
+                                <div style="font-size: 16px; border: 1px solid #cbd5e1; padding: 12px; border-radius: 10px; background: white;">
+                                    <span style="font-size: 1rem; display: block; margin-bottom: 4px; color: #334155;">Teks Dasar / Root (1rem / 16px)</span>
+                                    <span style="font-size: 1.5rem; display: block; font-weight: bold; color: #10b981; margin-bottom: 8px;">Teks 1.5rem (24px - Selalu konsisten)</span>
+                                    <div style="font-size: 12px; border-left: 3px solid #f59e0b; padding-left: 8px; color: #475569;">
+                                        Induk diatur ke 12px:
+                                        <span style="font-size: 1.5em; display: block; font-weight: bold; color: #f59e0b; margin-top: 2px;">Teks 1.5em (18px - Mengikuti induk)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Display & Positioning -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-css">6</span> Display & Positioning
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/css/css_display.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Properti <code>display</code> mengatur bagaimana elemen ditampilkan, dan
+                        <code>position</code> mengatur penempatan elemen di halaman.</p>
+                    <div class="code-window mb-4">
+                        <div class="code-window-header">
+                            <div class="mac-btn red"></div>
+                            <div class="mac-btn yellow"></div>
+                            <div class="mac-btn green"></div>
+                        </div>
+                        <pre><code><span class="c">/* Display: cara elemen ditampilkan */</span>
+<span class="sel">.elemen</span> {
+  <span class="prop">display</span>: <span class="val">block</span>;        <span class="c">/* Penuh 1 baris */</span>
+  <span class="prop">display</span>: <span class="val">inline</span>;       <span class="c">/* Sebaris teks */</span>
+  <span class="prop">display</span>: <span class="val">inline-block</span>; <span class="c">/* Sebaris + bisa diatur ukuran */</span>
+  <span class="prop">display</span>: <span class="val">none</span>;         <span class="c">/* Disembunyikan */</span>
+  <span class="prop">display</span>: <span class="val">flex</span>;         <span class="c">/* Flexbox layout */</span>
+}
+
+<span class="c">/* Position: penempatan elemen */</span>
+<span class="sel">.elemen</span> {
+  <span class="prop">position</span>: <span class="val">static</span>;   <span class="c">/* Default (mengikuti alur) */</span>
+  <span class="prop">position</span>: <span class="val">relative</span>; <span class="c">/* Relatif dari posisi asli */</span>
+  <span class="prop">position</span>: <span class="val">absolute</span>; <span class="c">/* Relatif dari induk terdekat */</span>
+  <span class="prop">position</span>: <span class="val">fixed</span>;    <span class="c">/* Tetap di layar saat scroll */</span>
+  <span class="prop">position</span>: <span class="val">sticky</span>;   <span class="c">/* Menempel saat scroll */</span>
+}</code></pre>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">Penjelasan Nilai Position:</h6>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li class="mb-2"><strong>Static (Default)</strong>: Elemen diletakkan normal mengikuti alur dokumen. Properti <code>top, right, bottom, left</code> tidak berfungsi.</li>
+                        <li class="mb-2"><strong>Relative</strong>: Elemen diletakkan mengikuti alur normal, tetapi posisinya bisa digeser menggunakan <code>top, right, bottom, left</code> tanpa mempengaruhi posisi elemen lain di sekitarnya (seolah posisi aslinya masih ditempati).</li>
+                        <li class="mb-2"><strong>Absolute</strong>: Elemen dicabut dari alur normal dokumen. Posisinya diletakkan relatif terhadap kontainer terdekatnya yang bertipe <code>relative</code>, <code>absolute</code>, atau <code>fixed</code>. Jika tidak ada kontainer lain, ia relatif terhadap halaman web (HTML root).</li>
+                        <li class="mb-2"><strong>Fixed</strong>: Elemen dicabut dari alur dokumen dan diletakkan relatif terhadap layar browser (viewport). Ia akan tetap di situ walaupun halaman di-scroll (misal: tombol chat).</li>
+                        <li class="mb-2"><strong>Sticky</strong>: Campuran antara <code>relative</code> dan <code>fixed</code>. Elemen bertingkah normal sampai posisi scroll tertentu tercapai, lalu ia akan "menempel" di layar (seperti navigasi).</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100">
+                        <h6 class="text-muted fw-bold border-bottom pb-2 mb-3">Demo Tipe Display:</h6>
+                        <div class="mb-2">
+                            <span style="display:block; background:#dbeafe; padding:6px; border:1px solid #93c5fd; margin-bottom:4px; border-radius: 4px; font-size: 13px;">block (penuh 1 baris)</span>
+                        </div>
+                        <div class="mb-4">
+                            <span style="display:inline; background:#dcfce7; padding:4px 10px; border:1px solid #86efac; border-radius: 4px; margin-right: 5px; font-size: 13px;">inline 1</span>
+                            <span style="display:inline; background:#fef9c3; padding:4px 10px; border:1px solid #fde047; border-radius: 4px; font-size: 13px;">inline 2</span>
+                        </div>
+                        
+                        <h6 class="text-muted fw-bold border-bottom pb-2 mb-3">Visualisasi Relative & Absolute:</h6>
+                        <p class="small text-muted mb-3">Perhatikan bagaimana kotak merah (Absolute) menempel di pojok kanan atas kontainer induk (Relative), mengabaikan posisi teks alur normal dokumen di sekitarnya.</p>
+                        
+                        <div style="position: relative; height: 160px; background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 15px;">
+                            <span class="badge bg-secondary mb-2" style="font-size: 11px;">Induk (position: relative)</span>
+                            <p class="small text-muted mb-0">Teks ini ada di dalam kontainer induk.</p>
+                            
+                            <!-- Absolute Box -->
+                            <div style="position: absolute; top: 15px; right: 15px; background: #ef4444; color: white; padding: 8px 12px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); font-size: 11px; font-weight: 500; text-align: left; max-width: 140px; line-height: 1.4;">
+                                <strong>position: absolute;</strong><br>
+                                top: 15px;<br>
+                                right: 15px;
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Pengenalan Flexbox -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-css">7</span> Layout Modern: Pengenalan Flexbox
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/css/css3_flexbox.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3"><strong>Flexbox (Flexible Box)</strong> adalah metode layout modern di
+                        CSS yang sangat memudahkan kita mengatur posisi elemen (rata tengah, sejajar, dll) tanpa perlu
+                        repot menggunakan <code>float</code> atau <code>position</code>.</p>
+                    <div class="code-window">
+                        <div class="code-window-header">
+                            <div class="mac-btn red"></div>
+                            <div class="mac-btn yellow"></div>
+                            <div class="mac-btn green"></div>
+                        </div>
+                        <pre><code><span class="sel">.container-flex</span> {
+  <span class="c">/* Mengaktifkan Flexbox */</span>
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  
+  <span class="c">/* Mengatur posisi horizontal */</span>
+  <span class="prop">justify-content</span>: <span class="val">center</span>; <span class="c">/* Rata tengah */</span>
+  <span class="c">/* Nilai lain: space-between, space-around */</span>
+  
+  <span class="c">/* Mengatur posisi vertikal */</span>
+  <span class="prop">align-items</span>: <span class="val">center</span>;     <span class="c">/* Di tengah vertikal */</span>
+  
+  <span class="c">/* Jarak antar elemen flex */</span>
+  <span class="prop">gap</span>: <span class="num">15px</span>;
+}</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box">
+                        <h6 class="text-muted fw-bold border-bottom pb-2 mb-3">Demo Flexbox:</h6>
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 15px; border-radius: 8px; border: 1px dashed #cbd5e1;">
+                            <div style="background: #3b82f6; color: white; padding: 10px 20px; border-radius: 5px;">Item
+                                1</div>
+                            <div style="background: #10b981; color: white; padding: 10px 20px; border-radius: 5px;">Item
+                                2</div>
+                            <div style="background: #f59e0b; color: white; padding: 10px 20px; border-radius: 5px;">Item
+                                3</div>
+                        </div>
+                        <p class="small text-muted mt-3">Kotak abu-abu di atas menggunakan
+                            <code>display: flex; justify-content: space-between;</code> sehingga elemen di dalamnya
+                            berjarak merata.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Estetika & Interaktivitas (Efek Modern) -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-css">8</span> Estetika & Interaktivitas CSS (UI Modern)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/css/css3_animations.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Website modern tidak hanya berbentuk kotak kaku. CSS menyediakan properti
+                        untuk mempercantik elemen, seperti sudut melengkung, bayangan, gradasi warna, dan efek saat
+                        kursor diarahkan (hover).</p>
+                    <div class="code-window">
+                        <div class="code-window-header">
+                            <div class="mac-btn red"></div>
+                            <div class="mac-btn yellow"></div>
+                            <div class="mac-btn green"></div>
+                        </div>
+                        <pre><code><span class="sel">.kartu-modern</span> {
+  <span class="c">/* Melengkungkan sudut */</span>
+  <span class="prop">border-radius</span>: <span class="num">15px</span>;
+  
+  <span class="c">/* Membuat efek bayangan (X Y Blur Warna) */</span>
+  <span class="prop">box-shadow</span>: <span class="num">0 10px 20px</span> <span class="val">rgba(0,0,0,0.1)</span>;
+  
+  <span class="c">/* Warna gradasi */</span>
+  <span class="prop">background</span>: <span class="val">linear-gradient</span>(135deg, #3b82f6, #8b5cf6);
+  
+  <span class="c">/* Membuat animasi perubahan halus */</span>
+  <span class="prop">transition</span>: <span class="val">transform 0.3s ease</span>;
+}
+
+<span class="c">/* Pseudo-class: saat mouse berada di atas elemen */</span>
+<span class="sel">.kartu-modern:hover</span> {
+  <span class="prop">transform</span>: <span class="val">translateY(-10px)</span>; <span class="c">/* Efek melayang */</span>
+}
+
+<span class="c">/* Pseudo-class: saat input form diklik (fokus) */</span>
+<span class="sel">input:focus</span> {
+  <span class="prop">outline</span>: <span class="val">none</span>;
+  <span class="prop">border-color</span>: <span class="val">#38bdf8</span>;
+}</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100 d-flex flex-column align-items-center justify-content-center">
+                        <h6 class="text-muted fw-bold mb-4">Demo Efek Modern (Arahkan Mouse):</h6>
+                        <div style="width: 200px; height: 120px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; transition: transform 0.3s ease; cursor: pointer;"
+                            onmouseover="this.style.transform='translateY(-10px)'"
+                            onmouseout="this.style.transform='translateY(0)'">
+                            Hover Saya!
+                        </div>
+                        <p class="small text-muted mt-4 text-center">Kotak di atas menggunakan gabungan
+                            <code>border-radius</code>, <code>box-shadow</code>, <code>linear-gradient</code>, dan
+                            <code>:hover</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Persiapan Framework (Reset & Grid) -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-css">9</span> Membangun Grid & Reset CSS (Studi Masalah)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/css/css_grid.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4 row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-muted mb-3">Pernahkah Anda merasa lelah mengetikkan ulang kode CSS yang sama berulang
+                        kali? Misalnya, mengatur ulang margin bawaan browser atau membuat sistem kolom <em>Grid</em>
+                        manual:</p>
+                    <div class="code-window">
+                        <div class="code-window-header">
+                            <div class="mac-btn red"></div>
+                            <div class="mac-btn yellow"></div>
+                            <div class="mac-btn green"></div>
+                        </div>
+                        <pre><code><span class="c">/* CSS Reset Manual - Wajib ada di setiap file */</span>
+* {
+  <span class="prop">margin</span>: <span class="num">0</span>;
+  <span class="prop">padding</span>: <span class="num">0</span>;
+  <span class="prop">box-sizing</span>: <span class="val">border-box</span>;
+}
+
+<span class="c">/* Membuat Sistem Kolom Manual (Sangat Melelahkan) */</span>
+<span class="sel">.row</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">flex-wrap</span>: <span class="val">wrap</span>; }
+<span class="sel">.col-6</span> { <span class="prop">width</span>: <span class="num">50%</span>; <span class="prop">padding</span>: <span class="num">15px</span>; }
+<span class="sel">.col-4</span> { <span class="prop">width</span>: <span class="num">33.33%</span>; <span class="prop">padding</span>: <span class="num">15px</span>; }
+</code></pre>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="preview-box h-100 d-flex flex-column justify-content-center text-center p-4">
+                        <h5 class="fw-bold text-danger mb-3">Tantangan Developer</h5>
+                        <p class="small text-muted">Bayangkan jika Anda harus menulis ratusan baris CSS hanya untuk
+                            membuat tombol, kartu, dan grid yang responsif. Apakah tidak ada cara yang lebih cepat, di
+                            mana kelas-kelas CSS (seperti <code>.btn</code> atau <code>.row</code>) sudah dibuatkan oleh
+                            orang lain dan kita tinggal memakainya?</p>
+                        <div class="mt-2 text-warning fw-bold"><em>Simpan pertanyaan ini untuk materi selanjutnya...
+                                🤫</em></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EVALUASI & PRAKTIK -->
+        <h3 class="mb-4 mt-5 fw-bold text-center">Evaluasi & Praktik Lanjutan</h3>
+
+        <!-- 10. KUIS -->
+        <div class="materi-card" id="kuis">
+            <div class="materi-header">
+                <span class="badge-css">Kuis</span> Kuis Pemahaman CSS (10 Soal)
+            </div>
+            <div class="p-4">
+                <form id="quizForm" onsubmit="submitQuiz(event)">
+                    <ol class="ps-3">
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Siapakah yang pertama kali mengusulkan konsep CSS?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q1" id="q1a">
+                                <label class="form-check-label" for="q1a">Tim Berners-Lee</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q1" id="q1b">
+                                <label class="form-check-label" for="q1b">Håkon Wium Lie</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q1" id="q1c">
+                                <label class="form-check-label" for="q1c">Brendan Eich</label>
+                            </div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Tag HTML apa yang digunakan untuk menghubungkan file CSS eksternal (External CSS)?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q2" id="q2a">
+                                <label class="form-check-label" for="q2a">&lt;style&gt;</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q2" id="q2b">
+                                <label class="form-check-label" for="q2b">&lt;css&gt;</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q2" id="q2c">
+                                <label class="form-check-label" for="q2c">&lt;link&gt;</label>
+                            </div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Properti CSS apa yang digunakan untuk mengubah warna teks?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q3" id="q3a">
+                                <label class="form-check-label" for="q3a">text-color</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q3" id="q3b">
+                                <label class="form-check-label" for="q3b">font-color</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q3" id="q3c">
+                                <label class="form-check-label" for="q3c">color</label>
+                            </div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Karakter apa yang digunakan untuk mendefinisikan Class selector di CSS?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q4" id="q4a">
+                                <label class="form-check-label" for="q4a">Titik (.)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q4" id="q4b">
+                                <label class="form-check-label" for="q4b">Pagar (#)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q4" id="q4c">
+                                <label class="form-check-label" for="q4c">Asterisk (*)</label>
+                            </div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Apa perbedaan utama Margin dan Padding dalam CSS Box Model?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q5" id="q5a">
+                                <label class="form-check-label" for="q5a">Margin mengatur ukuran elemen, Padding mengatur jarak antar elemen</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q5" id="q5b">
+                                <label class="form-check-label" for="q5b">Margin adalah jarak ke dalam (dari border ke konten), Padding adalah jarak ke luar</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q5" id="q5c">
+                                <label class="form-check-label" for="q5c">Margin adalah jarak ke luar (antar elemen), Padding adalah jarak ke dalam (dari border ke konten)</label>
+                            </div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Properti CSS apa yang digunakan untuk membuat sudut elemen menjadi melengkung (rounded)?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q6" id="q6a">
+                                <label class="form-check-label" for="q6a">border-style</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q6" id="q6b">
+                                <label class="form-check-label" for="q6b">border-radius</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q6" id="q6c">
+                                <label class="form-check-label" for="q6c">corner-style</label>
+                            </div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Apa kepanjangan dari singkatan CSS?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q7" id="q7a">
+                                <label class="form-check-label" for="q7a">Computer Style Sheets</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q7" id="q7b">
+                                <label class="form-check-label" for="q7b">Cascading Style Sheets</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q7" id="q7c">
+                                <label class="form-check-label" for="q7c">Creative Style Sheets</label>
+                            </div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Pseudo-class mana yang digunakan untuk memberikan gaya ketika kursor mouse berada di atas suatu elemen?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q8" id="q8a">
+                                <label class="form-check-label" for="q8a">:active</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q8" id="q8b">
+                                <label class="form-check-label" for="q8b">:focus</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q8" id="q8c">
+                                <label class="form-check-label" for="q8c">:hover</label>
+                            </div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Di mana letak penulisan tag &lt;style&gt; untuk Internal CSS?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q9" id="q9a">
+                                <label class="form-check-label" for="q9a">Di dalam &lt;head&gt;</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q9" id="q9b">
+                                <label class="form-check-label" for="q9b">Di dalam &lt;body&gt;</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q9" id="q9c">
+                                <label class="form-check-label" for="q9c">Di dalam &lt;footer&gt;</label>
+                            </div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Properti display yang digunakan untuk mengaktifkan tata letak Flexbox adalah?</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q10" id="q10a">
+                                <label class="form-check-label" for="q10a">display: flex</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q10" id="q10b">
+                                <label class="form-check-label" for="q10b">display: box</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="q10" id="q10c">
+                                <label class="form-check-label" for="q10c">display: grid</label>
+                            </div>
+                        </li>
+                    </ol>
+                    <div id="quizAlert" class="alert alert-danger d-none mb-3" role="alert">
+                        ⚠️ <strong>Perhatian:</strong> Harap lengkapi semua jawaban kuis terlebih dahulu sebelum mengirim!
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" id="btnSubmitQuiz" class="btn btn-primary mt-3 px-4 rounded-pill">Kirim Jawaban Kuis</button>
+                        <button type="button" id="btnResetQuiz" class="btn btn-outline-secondary mt-3 px-4 rounded-pill d-none" onclick="resetQuiz()">Ulangi Kuis</button>
+                    </div>
+                </form>
+
+                <div id="quizSummaryContainer" class="d-none mt-4">
+                    <div class="card border-0 bg-light rounded-4 p-4 shadow-sm">
+                        <div class="row align-items-center">
+                            <div class="col-md-4 text-center border-md-end mb-3 mb-md-0">
+                                <h5 class="text-muted mb-2">Nilai Kamu</h5>
+                                <div class="display-2 fw-bold text-primary" id="quizScoreText">0</div>
+                                <span class="badge px-3 py-2 rounded-pill mt-1" id="quizStatusBadge">Lulus</span>
+                            </div>
+                            <div class="col-md-8 ps-md-4">
+                                <h4 class="fw-bold mb-2 text-dark">Ringkasan Hasil Kuis</h4>
+                                <p class="text-secondary mb-3" id="quizFeedbackMessage">Feedback</p>
+                                <div class="progress mb-3" style="height: 10px;">
+                                    <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="quizProgressBar"></div>
+                                </div>
+                                <div class="d-flex justify-content-between text-muted small">
+                                    <span>Jawaban Benar: <strong class="text-success" id="correctCountText">0</strong></span>
+                                    <span>Jawaban Salah: <strong class="text-danger" id="incorrectCountText">0</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDI KASUS (Disembunyikan agar dipraktikkan bersama di kelas)
+        <div class="materi-card" id="studi-kasus">
+            <div class="materi-header">
+                <span class="badge-css">Studi Kasus</span> Latihan Perancangan Tampilan (CSS)
+            </div>
+            <div class="p-4">
+                <p class="text-muted mb-4">Sekarang, mari kita hias dan percantik kerangka HTML murni (dari materi HTML sebelumnya di <a href="materi_html.html" class="fw-bold text-decoration-none">materi_html.html</a>) menjadi tampilan website modern dan rapi menggunakan <strong>Internal CSS</strong>. Silakan buka dan pelajari perbandingannya:</p>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="text-white p-2 rounded me-3" style="width:40px; height:40px; display:flex; justify-content:center; align-items:center; background: var(--primary);">🏢</div>
+                                    <h5 class="card-title fw-bold text-primary mb-0">Studi Kasus 1: CSS Landing Page</h5>
+                                </div>
+                                <p class="card-text text-dark fw-medium"><strong>Mempercantik Landing Page Kampus</strong></p>
+                                <p class="small text-muted">Belajar menerapkan style dasar (Reset margin/padding, warna gelap header, sticky navigation, linear gradient banner, border-collapse tabel, dan shadow gambar) pada file <a href="studi_kasus_lp.html" target="_blank" class="fw-semibold">studi_kasus_lp.html</a>.</p>
+                                <a href="studi_kasus_lp_css.html" target="_blank" class="btn btn-primary btn-sm mt-3 w-100 rounded-pill" style="background-color: var(--primary); border: none;">🚀 Buka Hasil Akhir CSS &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="text-white p-2 rounded me-3" style="width:40px; height:40px; display:flex; justify-content:center; align-items:center; background: var(--secondary);">📝</div>
+                                    <h5 class="card-title fw-bold text-secondary mb-0">Studi Kasus 2: CSS Form Registrasi</h5>
+                                </div>
+                                <p class="card-text text-dark fw-medium"><strong>Form PMB Online Elegan</strong></p>
+                                <p class="small text-muted">Belajar merapikan fieldset/legend, mendesain input teks agar memiliki border halus dan bayangan saat diklik (:focus), merapikan tombol daftar/reset, serta membuat susunan baris form menggunakan CSS dasar pada file <a href="studi_kasus_registrasi.html" target="_blank" class="fw-semibold">studi_kasus_registrasi.html</a>.</p>
+                                <a href="studi_kasus_registrasi_css.html" target="_blank" class="btn btn-secondary btn-sm mt-3 w-100 rounded-pill" style="background-color: var(--secondary); border: none;">📋 Buka Hasil Akhir CSS &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        -->
+
+        <!-- TUGAS INDIVIDU (Disembunyikan agar audiens mengerjakan secara mandiri)
+        <div class="materi-card" id="tugas">
+            <div class="materi-header">
+                <span class="badge-css">Tugas Individu</span> Menghias 3 Template Praktik (CSS)
+            </div>
+            <div class="p-4">
+                <p class="text-muted">Tugas Anda di bab ini adalah <strong>menghias (memberi kode CSS) pada ketiga kerangka HTML</strong> yang sudah Anda buat di Tugas Individu HTML sebelumnya. Silakan klik tombol di bawah ini untuk melihat contoh visual sederhana dan panduan CSS-nya:</p>
+                
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="duplikat_css1.html" target="_blank" class="btn btn-light border shadow-sm d-flex flex-column align-items-center justify-content-center p-3 text-decoration-none" style="flex:1; min-width: 220px; border-radius: 15px; transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <span class="fs-1 mb-2">👤</span>
+                        <span class="fw-bold text-dark">Duplikasi CSS 1</span>
+                        <span class="small text-muted">CV / Biodata Yanto</span>
+                    </a>
+                    <a href="duplikat_css2.html" target="_blank" class="btn btn-light border shadow-sm d-flex flex-column align-items-center justify-content-center p-3 text-decoration-none" style="flex:1; min-width: 220px; border-radius: 15px; transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <span class="fs-1 mb-2">📰</span>
+                        <span class="fw-bold text-dark">Duplikasi CSS 2</span>
+                        <span class="small text-muted">Artikel Blog Teknologi</span>
+                    </a>
+                    <a href="duplikat_css3.html" target="_blank" class="btn btn-light border shadow-sm d-flex flex-column align-items-center justify-content-center p-3 text-decoration-none" style="flex:1; min-width: 220px; border-radius: 15px; transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <span class="fs-1 mb-2">✉️</span>
+                        <span class="fw-bold text-dark">Duplikasi CSS 3</span>
+                        <span class="small text-muted">Form Kontak Pengaduan</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        -->
+
+        <!-- Referensi -->
+        <div class="materi-card">
+            <div class="materi-header text-dark" style="background: #e2e8f0; border-bottom: 1px solid #cbd5e1;">
+                <span class="badge bg-secondary text-white px-2 py-1 me-2">Ref</span> Referensi & Sumber Belajar CSS
+            </div>
+            <div class="p-4">
+                <p class="text-muted mb-3">Untuk memperdalam pembelajaran CSS, kunjungi referensi berikut:</p>
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-3">
+                        <div class="pe-3">
+                            <h6 class="fw-bold text-primary mb-1">W3Schools CSS Tutorial</h6>
+                            <p class="small text-muted mb-0">Panduan interaktif CSS dari dasar hingga lanjutan dengan editor online.</p>
+                        </div>
+                        <a href="https://www.w3schools.com/css/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 flex-shrink-0" style="color: var(--secondary); border-color: var(--secondary);">Kunjungi &rarr;</a>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-3">
+                        <div class="pe-3">
+                            <h6 class="fw-bold text-primary mb-1">MDN Web Docs - CSS</h6>
+                            <p class="small text-muted mb-0">Dokumentasi teknis lengkap dari Mozilla Developer Network.</p>
+                        </div>
+                        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 flex-shrink-0" style="color: var(--secondary); border-color: var(--secondary);">Kunjungi &rarr;</a>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-3">
+                        <div class="pe-3">
+                            <h6 class="fw-bold text-primary mb-1">CSS-Tricks</h6>
+                            <p class="small text-muted mb-0">Blog dan panduan visual tentang trik CSS modern (Flexbox, Grid, dll).</p>
+                        </div>
+                        <a href="https://css-tricks.com/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 flex-shrink-0" style="color: var(--secondary); border-color: var(--secondary);">Kunjungi &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between align-items-center border-top pt-4 mt-5">
+            <a href="materi_html.html" class="btn btn-outline-secondary rounded-pill px-4">&larr; Materi Sebelumnya: Fundamental HTML5</a>
+            <a href="materi_js.html" class="btn btn-primary rounded-pill px-4">Materi Selanjutnya: JavaScript Fundamental &rarr;</a>
+        </div>
+
+        <!-- Footer Copyright -->
+        <footer class="text-center py-4 mt-5 text-muted border-top">
+            <p class="mb-0">&copy; 2026 Universitas Nusa Mandiri. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        const correctAnswers = {
+            q1: 'q1b',
+            q2: 'q2c',
+            q3: 'q3c',
+            q4: 'q4a',
+            q5: 'q5c',
+            q6: 'q6b',
+            q7: 'q7b',
+            q8: 'q8c',
+            q9: 'q9a',
+            q10: 'q10a'
+        };
+
+        function submitQuiz(event) {
+            event.preventDefault();
+
+            let allAnswered = true;
+            const answered = {};
+
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selected) {
+                    allAnswered = false;
+                } else {
+                    answered[`q${i}`] = selected.id;
+                }
+            }
+
+            const alertEl = document.getElementById('quizAlert');
+            if (!allAnswered) {
+                alertEl.classList.remove('d-none');
+                alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            } else {
+                alertEl.classList.add('d-none');
+            }
+
+            let correctCount = 0;
+            for (let i = 1; i <= 10; i++) {
+                const qName = `q${i}`;
+                const selectedId = answered[qName];
+                const correctId = correctAnswers[qName];
+
+                const correctEl = document.getElementById(correctId);
+                const correctParent = correctEl.closest('.form-check');
+                correctParent.classList.add('bg-success-subtle', 'border', 'border-success', 'rounded', 'p-2', 'px-3', 'mb-2', 'fw-bold', 'text-success');
+
+                if (selectedId === correctId) {
+                    correctCount++;
+                } else {
+                    const selectedEl = document.getElementById(selectedId);
+                    const selectedParent = selectedEl.closest('.form-check');
+                    selectedParent.classList.add('bg-danger-subtle', 'border', 'border-danger', 'rounded', 'p-2', 'px-3', 'mb-2', 'text-danger');
+                }
+            }
+
+            const score = correctCount * 10;
+
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => radio.disabled = true);
+
+            const scoreText = document.getElementById('quizScoreText');
+            const statusBadge = document.getElementById('quizStatusBadge');
+            const feedbackMsg = document.getElementById('quizFeedbackMessage');
+            const progressBar = document.getElementById('quizProgressBar');
+            const correctText = document.getElementById('correctCountText');
+            const incorrectText = document.getElementById('incorrectCountText');
+
+            scoreText.textContent = score;
+            correctText.textContent = correctCount;
+            incorrectText.textContent = 10 - correctCount;
+
+            progressBar.style.width = `${score}%`;
+            progressBar.setAttribute('aria-valuenow', score);
+
+            if (score >= 80) {
+                statusBadge.textContent = 'Lulus';
+                statusBadge.className = 'badge bg-success text-white px-3 py-2 rounded-pill mt-1';
+                feedbackMsg.textContent = 'Luar biasa! Kamu memahami dasar-dasar CSS3 dengan sangat baik. Teruskan belajarmu!';
+            } else if (score >= 50) {
+                statusBadge.textContent = 'Cukup';
+                statusBadge.className = 'badge bg-warning text-dark px-3 py-2 rounded-pill mt-1';
+                feedbackMsg.textContent = 'Bagus! Kamu memahami sebagian besar konsep. Silakan ulas kembali soal yang salah untuk hasil maksimal.';
+            } else {
+                statusBadge.textContent = 'Gagal';
+                statusBadge.className = 'badge bg-danger text-white px-3 py-2 rounded-pill mt-1';
+                feedbackMsg.textContent = 'Tetap semangat! Baca kembali materi di atas dan coba kuis lagi untuk meningkatkan pemahamanmu.';
+            }
+
+            document.getElementById('quizSummaryContainer').classList.remove('d-none');
+            document.getElementById('btnSubmitQuiz').classList.add('d-none');
+            document.getElementById('btnResetQuiz').classList.remove('d-none');
+
+            document.getElementById('quizSummaryContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetQuiz() {
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                radio.disabled = false;
+                const parent = radio.closest('.form-check');
+                parent.className = 'form-check';
+                parent.classList.remove('fw-bold', 'text-success', 'text-danger', 'bg-success-subtle', 'bg-danger-subtle', 'border', 'border-success', 'border-danger', 'rounded', 'p-2', 'px-3', 'mb-2');
+            });
+
+            document.getElementById('quizForm').reset();
+
+            document.getElementById('quizSummaryContainer').classList.add('d-none');
+            document.getElementById('btnSubmitQuiz').classList.remove('d-none');
+            document.getElementById('btnResetQuiz').classList.add('d-none');
+            document.getElementById('quizAlert').classList.add('d-none');
+        }
+    </script>
+</body>
+</html>

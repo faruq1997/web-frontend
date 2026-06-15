@@ -1,0 +1,5 @@
+# Exclude student duplicate practice files
+duplikat_*.html
+
+# Exclude teacher study case solutions
+studi_kasus_*.html

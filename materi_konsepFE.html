@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Materi Workshop: Konsep Awal Pengembangan Frontend</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS for Premium Aesthetics -->
+    <style>
+        :root {
+            --primary: #4f46e5;      /* Indigo */
+            --secondary: #0ea5e9;    /* Sky Blue */
+            --accent: #ec4899;       /* Pink */
+            --dark: #0f172a;         /* Slate */
+            --light: #f8fafc;        /* Light Slate */
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Hero Section with Smooth Gradient */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 50%, var(--secondary) 100%);
+            color: white;
+            padding: 6rem 0 5rem 0;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Subtle background glow effect in hero */
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            filter: blur(80px);
+            border-radius: 50%;
+        }
+
+        /* Glassmorphism Card Styling */
+        .materi-card {
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.025);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Micro-interactions: Hover Effects */
+        .materi-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 30px -5px rgba(79, 70, 229, 0.12), 0 10px 15px -5px rgba(0, 0, 0, 0.03);
+            border-color: rgba(79, 70, 229, 0.15);
+        }
+
+        /* Gradient Icons */
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            background: -webkit-linear-gradient(45deg, var(--primary), var(--secondary));
+            /* -webkit-background-clip: text; */
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge-custom {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 0.6em 1.2em;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Interactive Steps */
+        .step-box {
+            padding: 1.2rem;
+            border-left: 4px solid var(--primary);
+            background: #f1f5f9;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .step-box:hover {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-left-width: 8px;
+            border-left-color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .opt-card {
+            border: 2px dashed #cbd5e1;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+        .opt-card:hover {
+            border-color: var(--primary);
+            border-style: solid;
+            background-color: rgba(79, 70, 229, 0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Premium Hero Section -->
+    <header class="hero-section text-center">
+        <div class="container position-relative z-1">
+            <span class="badge bg-white text-primary mb-4 rounded-pill px-4 py-2 fs-6 shadow-sm">Modul Persiapan</span>
+            <h1 class="display-4 fw-bold mb-3">Konsep Awal Pengembangan Frontend</h1>
+            <p class="lead fw-light opacity-75 mx-auto" style="max-width: 700px;">
+                Sebelum menulis baris kode program, matangkan rancangan web Anda secara terarah. Pilih salah satu pendekatan: Analisis Pengguna (Design Thinking) atau Analisis Bisnis (BMC).
+            </p>
+        </div>
+    </header>
+
+    <main class="container pb-5">
+        
+        <!-- PENGANTAR OPSI PILIHAN -->
+        <div class="alert alert-info border-0 p-4 rounded-4 shadow-sm mb-5 text-center" role="alert">
+            <h4 class="fw-bold mb-2"><i class="bi bi-ui-checks-grid me-2"></i> Petunjuk Tugas Mandiri</h4>
+            <p class="mb-0 text-secondary-emphasis">
+                Setiap tim/peserta diberikan kebebasan memilih metode perancangan yang paling sesuai dengan fokus proyek. Anda boleh memilih untuk merancang menggunakan <strong>Jalur A (Design Thinking Canvas)</strong> atau <strong>Jalur B (Business Model Canvas)</strong>.
+            </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <!-- JALUR A: DESIGN THINKING -->
+            <div class="col-lg-6">
+                <div class="materi-card p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-semibold">Jalur A (UI/UX & Empati)</span>
+                        <div class="card-icon mb-0">🎯</div>
+                    </div>
+                    <h3 class="fw-bold h4 mb-3">Pendekatan 1: Design Thinking</h3>
+                    <p class="text-muted mb-4">
+                        Pendekatan berbasis pengguna (*human-centered design*) untuk menemukan solusi masalah nyata dan merancang antarmuka visual (Layout/Wireframe) yang tepat guna bagi end-user.
+                    </p>
+
+                    <div class="step-box">
+                        <strong class="d-block text-dark mb-1">1. Empathize & Define</strong>
+                        <span class="text-muted small">Memahami profil pengguna akhir, rasa frustrasi (*pain points*), serta menetapkan akar masalah utama yang akan dicarikan solusinya.</span>
+                    </div>
+
+                    <div class="step-box">
+                        <strong class="d-block text-dark mb-1">2. Ideate & Wireframe</strong>
+                        <span class="text-muted small">Brainstorming ide komponen UI (seperti navigasi responsif, layout grid, tombol) dan menggambar tata letak kasar halaman web.</span>
+                    </div>
+
+                    <div class="step-box">
+                        <strong class="d-block text-dark mb-1">3. Test & Feedback</strong>
+                        <span class="text-muted small">Melakukan evaluasi visual kepada pengguna untuk iterasi perbaikan tata letak sebelum mulai koding HTML & CSS.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JALUR B: BUSINESS MODEL CANVAS -->
+            <div class="col-lg-6">
+                <div class="materi-card p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-semibold">Jalur B (Bisnis & Logika Sistem)</span>
+                        <div class="card-icon mb-0">💼</div>
+                    </div>
+                    <h3 class="fw-bold h4 mb-3">Pendekatan 2: Business Model Canvas</h3>
+                    <p class="text-muted mb-4">
+                        Pendekatan terstruktur untuk memetakan bagaimana aplikasi web Anda berjalan dari sisi bisnis, integrasi sistem, penentuan target pasar, serta aliran dana operasi.
+                    </p>
+
+                    <div class="step-box">
+                        <strong class="d-block text-dark mb-1">1. Value & Customer</strong>
+                        <span class="text-muted small">Menentukan apa nilai unik sistem Anda (*Value Proposition*) dan kepada siapa aplikasi web ini ditargetkan (*Customer Segments*).</span>
+                    </div>
+
+                    <div class="step-box">
+                        <strong class="d-block text-dark mb-1">2. Infrastructure & Partner</strong>
+                        <span class="text-muted small">Mengidentifikasi aset teknologi (*Key Resources*), langkah pembuatan (*Key Activities*), serta relasi kerja sama (*Key Partners*).</span>
+                    </div>
+
+                    <div class="step-box">
+                        <strong class="d-block text-dark mb-1">3. Finance Logic</strong>
+                        <span class="text-muted small">Menghitung rincian pengeluaran dana operasional (*Cost Structure*) dan memetakan dari mana aplikasi menghasilkan dana (*Revenue Streams*).</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION LEMBAR KERJA DAN PILIHAN MISI (Disembunyikan agar dipraktikkan bersama di kelas)
+        <div class="row pt-4">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-6 fw-bold">Pilihan Misi Latihan (Pilih Salah Satu)</h2>
+                <p class="text-muted fs-5">Akses lembar kerja kanvas interaktif digital di bawah ini sesuai jalur yang Anda pilih:</p>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card p-4 text-center opt-card h-100 d-flex flex-column justify-content-between bg-body shadow-sm">
+                    <div>
+                        <div class="fs-1 mb-3">🎨</div>
+                        <h4 class="fw-bold mb-2">Misi A: Buat Design Thinking Canvas</h4>
+                        <p class="text-muted small mb-4">Fokus pada sketsa visual, kepuasan antarmuka, dan perbaikan kegunaan sistem bagi end-user.</p>
+                    </div>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <a href="canvas_designthinking.html" target="_blank" class="btn btn-primary rounded-pill px-4 fw-medium btn-sm">Buka Lembar Kerja &rarr;</a>
+                        <a href="canvas_contoh_designthinking.html" target="_blank" class="btn btn-outline-secondary rounded-pill px-3 fw-medium btn-sm">Lihat Contoh Kasus</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card p-4 text-center opt-card h-100 d-flex flex-column justify-content-between bg-body shadow-sm">
+                    <div>
+                        <div class="fs-1 mb-3">💼</div>
+                        <h4 class="fw-bold mb-2">Misi B: Buat Business Model Canvas (BMC)</h4>
+                        <p class="text-muted small mb-4">Fokus pada kelayakan produk, manajemen sistem, infrastruktur teknologi, dan keuangan.</p>
+                    </div>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <a href="canvas_bmc.html" target="_blank" class="btn btn-success rounded-pill px-4 fw-medium btn-sm text-white">Buka Lembar Kerja &rarr;</a>
+                        <a href="canvas_contoh_bmc.html" target="_blank" class="btn btn-outline-secondary rounded-pill px-3 fw-medium btn-sm">Lihat Contoh Kasus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        -->      </div>
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between align-items-center border-top pt-4 mt-5">
+            <a href="materi_bootstrap.html" class="btn btn-outline-secondary rounded-pill px-4">&larr; Materi Sebelumnya: Bootstrap Framework</a>
+            <a href="index.html" class="btn btn-success rounded-pill px-4 text-white">Selesai! Kembali ke Dashboard Utama &rarr;</a>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

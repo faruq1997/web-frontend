@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contoh Kasus - Design Thinking Canvas</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            /* Design Thinking Colors */
+            --empathize: #3b82f6; /* Blue */
+            --define: #f59e0b;    /* Orange */
+            --ideate: #ec4899;    /* Pink */
+            --prototype: #10b981; /* Green */
+            --test: #8b5cf6;      /* Purple */
+            
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem 0;
+        }
+
+        .canvas-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .board-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Base Canvas Box */
+        .canvas-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border-top: 6px solid transparent;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .canvas-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .canvas-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Specific Stages */
+        .box-empathize { grid-column: span 4; border-top-color: var(--empathize); }
+        .box-define    { grid-column: span 4; border-top-color: var(--define); }
+        .box-ideate    { grid-column: span 4; border-top-color: var(--ideate); }
+        .box-prototype { grid-column: span 8; border-top-color: var(--prototype); min-height: 400px; }
+        .box-test      { grid-column: span 4; border-top-color: var(--test); min-height: 400px; }
+
+        .box-empathize .canvas-title { color: var(--empathize); }
+        .box-define .canvas-title    { color: var(--define); }
+        .box-ideate .canvas-title    { color: var(--ideate); }
+        .box-prototype .canvas-title { color: var(--prototype); }
+        .box-test .canvas-title      { color: var(--test); }
+
+        /* Mock Content Styling instead of empty Textarea */
+        .mock-content {
+            flex-grow: 1;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.2rem;
+            font-size: 0.95rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        /* Mini Wireframe for Prototype Area */
+        .sketch-area {
+            background-image: linear-gradient(#f1f5f9 1px, transparent 1px), linear-gradient(90deg, #f1f5f9 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-color: #ffffff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 1.5rem;
+            flex-grow: 1;
+            position: relative;
+        }
+        
+        .wireframe-box {
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .wf-nav { height: 40px; justify-content: space-between; padding: 0 15px; }
+        .wf-hero { height: 100px; background: #e2e8f0; }
+        .wf-card-container { display: flex; gap: 10px; height: 120px; }
+        .wf-card { flex: 1; border: 2px dashed #cbd5e1; border-radius: 8px; }
+
+        @media (max-width: 992px) {
+            .box-empathize, .box-define, .box-ideate, .box-prototype, .box-test {
+                grid-column: span 12;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid px-4">
+        <!-- Header -->
+        <header class="canvas-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <div class="mb-2">
+                    <a href="materi_konsepFE.html" class="btn btn-sm btn-outline-light rounded-pill px-3"><i class="bi bi-arrow-left me-1"></i> Kembali ke Materi</a>
+                    <a href="index.html" class="btn btn-sm btn-outline-light rounded-pill px-3 ms-2"><i class="bi bi-grid-fill me-1"></i> Dashboard</a>
+                </div>
+                <span class="badge bg-primary mb-2">Contoh Referensi</span>
+                <h1 class="h3 fw-bold mb-1">Canvas: Sistem Peminjaman Ruangan Kampus</h1>
+                <p class="mb-0 fw-light text-white-50">Studi Kasus: Membangun Web Peminjaman Fasilitas/Ruangan untuk Kepanitiaan Mahasiswa (Landing Page & Dashboard).</p>
+            </div>
+            <div class="text-end d-none d-md-block">
+                <div class="fw-bold">Tim Mahasiswa: Kelompok 1</div>
+                <div class="fw-light small">Fakultas Ilmu Komputer</div>
+            </div>
+        </header>
+
+        <!-- Canvas Grid -->
+        <main class="board-container">
+            
+            <!-- 1. EMPATHIZE -->
+            <section class="canvas-box box-empathize">
+                <h2 class="canvas-title"><i class="bi bi-person-heart"></i> 1. Empathize</h2>
+                <div class="mock-content">
+                    <strong>🧑‍🎓 Siapa Pengguna?</strong><br>
+                    Mahasiswa panitia acara, UKM BEM, dan Staf Tata Usaha.<br><br>
+                    <strong>😩 Keluhan (Pain Points):</strong><br>
+                    Sering terjadi bentrok jadwal karena masih pakai form kertas. Bolak-balik ke kampus hanya untuk mengecek ketersediaan ruang aula atau proyektor.<br><br>
+                    <strong>🎯 Harapan:</strong><br>
+                    Bisa cek ruang kosong dari HP dan tahu status peminjaman (Di-ACC/Ditolak) secara online.
+                </div>
+            </section>
+
+            <!-- 2. DEFINE -->
+            <section class="canvas-box box-define">
+                <h2 class="canvas-title"><i class="bi bi-bullseye"></i> 2. Define</h2>
+                <div class="mock-content">
+                    <strong>Pernyataan Masalah (Problem Statement):</strong><br>
+                    "Mahasiswa kesulitan dan membuang banyak waktu saat meminjam fasilitas kampus karena tidak ada sistem terpusat, menyebabkan tumpang tindih jadwal kegiatan."<br><br>
+                    <strong>Solusi Inti:</strong><br>
+                    Membangun Web Aplikasi <em>Booking</em> yang memiliki Landing Page informatif dan Dashboard status persetujuan yang terintegrasi antara Admin dan Mahasiswa.
+                </div>
+            </section>
+
+            <!-- 3. IDEATE -->
+            <section class="canvas-box box-ideate">
+                <h2 class="canvas-title"><i class="bi bi-lightbulb"></i> 3. Ideate</h2>
+                <div class="mock-content">
+                    <strong>Konsep Fitur UI/UX:</strong><br>
+                    <ul class="mb-0 ps-3 mt-2">
+                        <li><strong>Landing Page:</strong> Tampilkan kalender/daftar ruang kosong hari ini tanpa harus login.</li>
+                        <li><strong>Tema Warna:</strong> Biru & Putih (Warna korporat kampus) agar terlihat resmi.</li>
+                        <li><strong>Dashboard (Mahasiswa):</strong> Label status warna-warni (Kuning: Pending, Hijau: Disetujui, Merah: Ditolak).</li>
+                        <li><strong>Responsive:</strong> Tabel harus bisa digeser (swipe) jika dibuka dari HP.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 4. PROTOTYPE (Wireframe sketch simulation) -->
+            <section class="canvas-box box-prototype">
+                <h2 class="canvas-title"><i class="bi bi-pen"></i> 4. Prototype (Visual Wireframe)</h2>
+                
+                <div class="sketch-area">
+                    <span class="badge bg-secondary mb-3 position-absolute top-0 start-0 m-3">Mockup Landing Page</span>
+                    <br>
+                    <!-- Nav Wireframe -->
+                    <div class="wireframe-box wf-nav">
+                        <div class="fw-bold fs-6">Logo Kampus</div>
+                        <div class="d-flex gap-3 small"><span class="bg-secondary rounded px-2 text-white">Login</span></div>
+                    </div>
+                    
+                    <!-- Hero Wireframe -->
+                    <div class="wireframe-box wf-hero">
+                        Header Banner "Cek Ketersediaan Ruangan" + Search Bar
+                    </div>
+                    
+                    <!-- Content Wireframe -->
+                    <div class="wf-card-container mt-3">
+                        <div class="wf-card d-flex align-items-center justify-content-center text-muted small flex-column">
+                            <i class="bi bi-image fs-4 mb-1"></i> Aula Utama
+                        </div>
+                        <div class="wf-card d-flex align-items-center justify-content-center text-muted small flex-column">
+                            <i class="bi bi-image fs-4 mb-1"></i> Ruang Rapat BEM
+                        </div>
+                        <div class="wf-card d-flex align-items-center justify-content-center text-muted small flex-column">
+                            <i class="bi bi-image fs-4 mb-1"></i> Lab Komputer
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. TEST -->
+            <section class="canvas-box box-test">
+                <h2 class="canvas-title"><i class="bi bi-check2-circle"></i> 5. Test (Feedback)</h2>
+                <div class="mock-content">
+                    <strong>🗣️ Hasil Uji Purwarupa ke Mahasiswa:</strong><br>
+                    "Form jadwal agak bingung kalau tidak ada kalendernya."<br>
+                    "Warna biru tuanya terlalu gelap, bikin tulisan hitam susah dibaca."<br><br>
+                    
+                    <strong>🔄 Iterasi Perbaikan:</strong><br>
+                    <ul class="mb-0 ps-3 mt-1">
+                        <li>Ubah input teks biasa menjadi komponen <em>Date Picker Kalender</em>.</li>
+                        <li>Terangkan warna latar atau ubah teks menjadi putih agar lebih terbaca (Contrast Check).</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

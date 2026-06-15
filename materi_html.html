@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fundamental HTML - Sintaks Populer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;      /* Blue */
+            --secondary: #f97316;    /* HTML5 Orange */
+            --dark: #0f172a;         /* Slate */
+            --light: #f8fafc;        /* Light Slate */
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 5rem 0;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--secondary);
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Card Styling */
+        .materi-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            background: white;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .materi-header {
+            background-color: #f1f5f9;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Beautiful Code Block */
+        .code-window {
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .code-window-header {
+            background: #1e293b;
+            padding: 8px 15px;
+            display: flex;
+            gap: 6px;
+        }
+        .mac-btn {
+            width: 12px; height: 12px; border-radius: 50%;
+        }
+        .mac-btn.red { background: #ef4444; }
+        .mac-btn.yellow { background: #f59e0b; }
+        .mac-btn.green { background: #10b981; }
+
+        pre {
+            margin: 0;
+            padding: 1.5rem;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        /* Code Syntax Highlighting Colors */
+        .t { color: #f472b6; } /* Tag */
+        .a { color: #38bdf8; } /* Attribute */
+        .s { color: #a3e635; } /* String */
+        .c { color: #64748b; font-style: italic; } /* Comment */
+
+        /* Output Preview Box */
+        .preview-box {
+            padding: 1.5rem;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #ffffff;
+            height: 100%;
+        }
+        
+        .badge-html {
+            background-color: rgba(249, 115, 22, 0.1);
+            color: var(--secondary);
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section text-center">
+        <div class="container relative z-1">
+            <div class="hero-icon">📄</div>
+            <h1 class="display-4 fw-bold mb-3">Fundamental HTML5</h1>
+            <p class="lead fw-light opacity-75 mx-auto" style="max-width: 600px;">
+                Panduan ringkas sintaks tag HTML paling populer yang wajib dikuasai sebelum masuk ke integrasi CSS dan JavaScript.
+            </p>
+        </div>
+    </header>
+
+    <main class="container pb-5">
+
+        <!-- TEORI DASAR HTML -->
+        <div class="materi-card" id="teori">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-html">Teori Dasar</span> Pengenalan HTML
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/html/html_intro.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4">
+                <h5 class="fw-bold text-primary">1. Sejarah HTML</h5>
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-3 text-center mb-3 mb-md-0">
+                        <img src="tim-berners-lee.png" alt="Tim Berners-Lee" class="img-fluid rounded border shadow-sm" style="max-height: 180px;">
+                    </div>
+                    <div class="col-md-9">
+                        <p>HTML (HyperText Markup Language) diciptakan oleh <strong>Tim Berners-Lee</strong> pada akhir tahun 1991. Versi publik pertamanya, HTML 1.0, dirilis pada tahun 1993. Sejak saat itu, HTML terus berkembang hingga versi terbarunya yaitu HTML5 yang dirilis pada tahun 2014, membawa banyak pembaruan seperti dukungan secara bawaan (native) untuk multimedia (video dan audio), elemen semantik, dan fitur grafis tingkat lanjut.</p>
+                        <p>Untuk menjaga standardisasi pengembangan web agar halaman web dapat ditampilkan secara seragam di seluruh peramban (browser) di dunia, Tim Berners-Lee mendirikan <a href="https://www.w3.org/" target="_blank" class="fw-bold text-decoration-none">W3C (World Wide Web Consortium)</a> pada tahun 1994. W3C merupakan organisasi standar internasional utama untuk World Wide Web yang merumuskan dan menetapkan spesifikasi serta standar teknologi web, termasuk bahasa HTML.</p>
+                        <p class="mb-0"><small>🌐 Lihat visualisasi interaktif perkembangan web: <a href="https://web.archive.org/web/20210129140625/http://www.evolutionoftheweb.com/" target="_blank" class="fw-semibold">Evolution of the Web <i class="bi bi-box-arrow-up-right"></i></a></small></p>
+                    </div>
+                </div>
+                
+                <h5 class="fw-bold text-primary mt-4">2. Definisi dan Fungsi HTML</h5>
+                <p><strong>Definisi:</strong> HTML bukanlah bahasa pemrograman, melainkan bahasa <i>markup</i> (penandaan) yang menggunakan "tag" untuk menstrukturkan konten di dalam halaman agar bisa diterjemahkan dan ditampilkan dengan benar oleh peramban web (browser).</p>
+                <p><strong>Fungsi Utama:</strong></p>
+                <ul>
+                    <li>Membuat struktur dasar dari keseluruhan halaman web (sebagai kerangka atau tulang punggung).</li>
+                    <li>Menampilkan teks, gambar, video, dan media visual lainnya.</li>
+                    <li>Mengarahkan pengguna ke halaman lain melalui tautan (<i>hyperlink</i>).</li>
+                    <li>Menandai elemen struktural semantik seperti bagian header, footer, navigasi, dan artikel.</li>
+                </ul>
+
+                <h5 class="fw-bold text-primary mt-4">3. Pengenalan Tag dan Strukturnya</h5>
+                <p>Setiap elemen HTML biasanya terdiri dari tiga bagian utama: tag pembuka, konten, dan tag penutup. Struktur penulisannya selalu diapit oleh kurung siku.</p>
+                <div class="bg-light p-3 rounded border text-center my-3" style="font-family: monospace; font-size: 1.1rem;">
+                    <span class="text-danger">&lt;tagname&gt;</span> Konten yang ingin ditampilkan... <span class="text-danger">&lt;/tagname&gt;</span>
+                </div>
+                <p>Contoh nyata pembuatan paragraf: <code>&lt;p&gt;Ini adalah contoh paragraf di HTML.&lt;/p&gt;</code></p>
+                <p class="text-muted small">*Catatan: Ada beberapa tag khusus yang tidak memerlukan tag penutup (self-closing tag), seperti <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, dan <code>&lt;input&gt;</code>.</p>
+                
+                <h6 class="fw-bold text-dark mt-4">Mengenal Atribut HTML (Attributes)</h6>
+                <p>Atribut adalah informasi tambahan yang disematkan di dalam tag untuk mengatur perilaku atau tampilan elemen tersebut. Atribut <strong>selalu ditulis di dalam tag pembuka</strong> dengan format pasang nama dan nilai: <code>nama_atribut="nilai_atribut"</code>.</p>
+                <p class="text-danger fw-semibold"><i class="bi bi-exclamation-triangle-fill"></i> Penting: Atribut bersifat spesifik dan melekat pada tag tertentu saja (tidak bisa digunakan secara sembarangan). Misalnya, atribut <code>href</code> hanya berlaku pada tag seperti <code>&lt;a&gt;</code> atau <code>&lt;link&gt;</code>, dan tidak akan berfungsi atau diabaikan oleh browser jika diletakkan di tag <code>&lt;p&gt;</code> atau <code>&lt;h1&gt;</code>.</p>
+                <p>Berikut beberapa atribut penting yang sering digunakan:</p>
+                <ul>
+                    <li><code>href</code> (Hypertext Reference): Digunakan pada tag <code>&lt;a&gt;</code> untuk menentukan alamat tujuan tautan (URL). Contoh: <code>&lt;a href="https://google.com"&gt;</code>.</li>
+                    <li><code>target</code>: Digunakan bersama <code>href</code> untuk menentukan tempat halaman baru dibuka. Contoh: <code>target="_blank"</code> membuka halaman di tab baru, sedangkan defaultnya (<code>_self</code>) membuka di tab yang sama.</li>
+                    <li><code>src</code> (Source): Digunakan pada tag media seperti <code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, atau <code>&lt;audio&gt;</code> untuk menentukan lokasi atau file sumber media yang akan ditampilkan.</li>
+                    <li><code>alt</code> (Alternate Text): Deskripsi teks alternatif untuk gambar. Sangat berguna jika gambar gagal dimuat atau dibaca oleh pembaca layar tunanetra (screen reader).</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h3 class="mb-4 mt-5 fw-bold text-center">Praktik HTML Dasar</h3>
+
+        <!-- 1. Struktur Dasar -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-html">1</span> Struktur Tulang Punggung HTML
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/html/html_basic.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4">
+                <p class="text-muted">Setiap halaman web membutuhkan kerangka dasar ini agar bisa dibaca oleh *browser*.</p>
+                <div class="code-window mt-3">
+                    <div class="code-window-header">
+                        <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                    </div>
+<pre><code><span class="t">&lt;!DOCTYPE</span> <span class="a">html</span><span class="t">&gt;</span>
+<span class="t">&lt;html</span> <span class="a">lang=</span><span class="s">"id"</span><span class="t">&gt;</span>
+  <span class="t">&lt;head&gt;</span>
+    <span class="c">&lt;!-- Informasi meta, title, dan link CSS --&gt;</span>
+    <span class="t">&lt;title&gt;</span>Web Pertamaku<span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;/head&gt;</span>
+  <span class="t">&lt;body&gt;</span>
+    <span class="c">&lt;!-- Semua konten visual (teks, gambar) diletakkan di sini --&gt;</span>
+  <span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Teks & Hierarki -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="materi-card h-100">
+                    <div class="materi-header justify-content-between">
+                        <div class="d-flex align-items-center gap-2"><span class="badge-html">2</span> Heading, Paragraf & Format Teks</div>
+                        <small class="fw-normal"><a href="https://www.w3schools.com/html/html_headings.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+                    </div>
+                    <div class="p-4">
+                        <div class="code-window mb-4">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                            </div>
+<pre><code><span class="t">&lt;h1&gt;</span>Judul Utama H1<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;h2&gt;</span>Sub-judul H2<span class="t">&lt;/h2&gt;</span>
+<span class="t">&lt;p&gt;</span>Ini paragraf biasa. teks <span class="t">&lt;strong&gt;</span>Tebal (strong)<span class="t">&lt;/strong&gt;</span> dan <span class="t">&lt;em&gt;</span>Miring (em)<span class="t">&lt;/em&gt;</span>.<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;p&gt;</span>Teks <span class="t">&lt;u&gt;</span>Garis Bawah (u)<span class="t">&lt;/u&gt;</span>, <span class="t">&lt;mark&gt;</span>Tersorot (mark)<span class="t">&lt;/mark&gt;</span>, dan <span class="t">&lt;small&gt;</span>Teks Kecil (small)<span class="t">&lt;/small&gt;</span>.<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;p&gt;</span>Air: H<span class="t">&lt;sub&gt;</span>2<span class="t">&lt;/sub&gt;</span>O (Subscript) | Luas: 10<span class="t">&lt;sup&gt;</span>2<span class="t">&lt;/sup&gt;</span> m (Superscript).<span class="t">&lt;/p&gt;</span>
+
+<span class="c">&lt;!-- Atribut perataan teks paragraf (align) --&gt;</span>
+<span class="t">&lt;p</span> <span class="a">align=</span><span class="s">"left"</span><span class="t">&gt;</span>Rata Kiri (default)<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;p</span> <span class="a">align=</span><span class="s">"center"</span><span class="t">&gt;</span>Rata Tengah<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;p</span> <span class="a">align=</span><span class="s">"right"</span><span class="t">&gt;</span>Rata Kanan<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;p</span> <span class="a">align=</span><span class="s">"justify"</span><span class="t">&gt;</span>Rata Kanan Kiri (Justify) pada teks panjang...<span class="t">&lt;/p&gt;</code></pre>
+                        </div>
+                        <div class="preview-box">
+                            <h1>Judul Utama H1</h1>
+                            <h2>Sub-judul H2</h2>
+                            <p>Ini paragraf biasa. teks <strong>Tebal (strong)</strong> dan <em>Miring (em)</em>.</p>
+                            <p>Teks <u>Garis Bawah (u)</u>, <mark>Tersorot (mark)</mark>, dan <small>Teks Kecil (small)</small>.</p>
+                            <p>Air: H<sub>2</sub>O (Subscript) | Luas: 10<sup>2</sup> m (Superscript).</p>
+                            <hr>
+                            <p align="left">Rata Kiri (default)</p>
+                            <p align="center">Rata Tengah</p>
+                            <p align="right">Rata Kanan</p>
+                            <p align="justify">Rata Kanan Kiri (Justify) - Elemen ini akan meratakan baris teks di sisi kiri dan kanan sehingga menghasilkan paragraf yang rapi dan seimbang secara visual di kedua sisi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Link & Media -->
+            <div class="col-lg-6 mb-4">
+                <div class="materi-card h-100">
+                    <div class="materi-header justify-content-between">
+                        <div class="d-flex align-items-center gap-2"><span class="badge-html">3</span> Media & Link (Anchor, Image, Video, Audio)</div>
+                        <small class="fw-normal"><a href="https://www.w3schools.com/html/html_links.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+                    </div>
+                    <div class="p-4">
+                        <div class="code-window mb-4">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                            </div>
+<pre><code><span class="c">&lt;!-- Link (Anchor) dengan target tab baru --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href=</span><span class="s">"https://google.com"</span> <span class="a">target=</span><span class="s">"_blank"</span><span class="t">&gt;</span>Buka Google<span class="t">&lt;/a&gt;</span>
+
+<span class="c">&lt;!-- Image (Gambar) --&gt;</span>
+<span class="t">&lt;img</span> <span class="a">src=</span><span class="s">"https://placehold.co/100"</span> <span class="a">alt=</span><span class="s">"Logo"</span> <span class="a">width=</span><span class="s">"100"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Video player --&gt;</span>
+<span class="t">&lt;video</span> <span class="a">src=</span><span class="s">"https://www.w3schools.com/html/mov_bbb.mp4"</span> <span class="a">controls</span> <span class="a">width=</span><span class="s">"150"</span><span class="t">&gt;</span>
+  Browser tidak mendukung video.
+<span class="t">&lt;/video&gt;</span>
+
+<span class="c">&lt;!-- Audio player --&gt;</span>
+<span class="t">&lt;audio</span> <span class="a">src=</span><span class="s">"https://www.w3schools.com/html/horse.mp3"</span> <span class="a">controls</span><span class="t">&gt;</span>
+  Browser tidak mendukung audio.
+<span class="t">&lt;/audio&gt;</span></code></pre>
+                        </div>
+                        <div class="preview-box">
+                            <a href="https://google.com" target="_blank">Buka Google</a>
+                            <br><br>
+                            <img src="https://placehold.co/100" alt="Logo" width="100">
+                            <br><br>
+                            <video src="https://www.w3schools.com/html/mov_bbb.mp4" controls width="150">
+                              Browser tidak mendukung video.
+                            </video>
+                            <br><br>
+                            <audio src="https://www.w3schools.com/html/horse.mp3" controls>
+                              Browser tidak mendukung audio.
+                            </audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Daftar (Lists) -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="materi-card h-100">
+                    <div class="materi-header justify-content-between">
+                        <div class="d-flex align-items-center gap-2"><span class="badge-html">4</span> Lists (Jenis Daftar & Penomoran)</div>
+                        <small class="fw-normal"><a href="https://www.w3schools.com/html/html_lists.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-muted small">Menggunakan tag <code>&lt;ul&gt;</code> untuk daftar dengan poin (bullet) dan <code>&lt;ol&gt;</code> untuk daftar berurutan. Gunakan atribut <code>type</code> pada <code>&lt;ol&gt;</code> untuk mengganti jenis penomoran.</p>
+                        <div class="code-window mb-4">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                            </div>
+<pre><code><span class="c">&lt;!-- Unordered List (Daftar Poin Bulat) --&gt;</span>
+<span class="t">&lt;ul&gt;</span>
+  <span class="t">&lt;li&gt;</span>Nasi Goreng<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Mie Ayam<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ul&gt;</span>
+
+<span class="c">&lt;!-- Ordered List type default "1" (Angka) --&gt;</span>
+<span class="t">&lt;ol</span> <span class="a">type=</span><span class="s">"1"</span><span class="t">&gt;</span>
+  <span class="t">&lt;li&gt;</span>Langkah Kesatu<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Langkah Kedua<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span>
+
+<span class="c">&lt;!-- Ordered List type "A" (Huruf Kapital) --&gt;</span>
+<span class="t">&lt;ol</span> <span class="a">type=</span><span class="s">"A"</span><span class="t">&gt;</span>
+  <span class="t">&lt;li&gt;</span>Pilihan A<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Pilihan B<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span>
+
+<span class="c">&lt;!-- Ordered List type "a" (Huruf Kecil) --&gt;</span>
+<span class="t">&lt;ol</span> <span class="a">type=</span><span class="s">"a"</span><span class="t">&gt;</span>
+  <span class="t">&lt;li&gt;</span>Opsi a<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Opsi b<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span>
+
+<span class="c">&lt;!-- Ordered List type "I" (Angka Romawi Besar) --&gt;</span>
+<span class="t">&lt;ol</span> <span class="a">type=</span><span class="s">"I"</span><span class="t">&gt;</span>
+  <span class="t">&lt;li&gt;</span>Bab Satu<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Bab Dua<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span>
+
+<span class="c">&lt;!-- Ordered List type "i" (Angka Romawi Kecil) --&gt;</span>
+<span class="t">&lt;ol</span> <span class="a">type=</span><span class="s">"i"</span><span class="t">&gt;</span>
+  <span class="t">&lt;li&gt;</span>Butir ke-i<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Butir ke-ii<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span></code></pre>
+                        </div>
+                        <div class="preview-box">
+                            <ul>
+                                <li>Nasi Goreng</li>
+                                <li>Mie Ayam</li>
+                            </ul>
+                            <hr>
+                            <ol type="1">
+                                <li>Langkah Kesatu</li>
+                                <li>Langkah Kedua</li>
+                            </ol>
+                            <hr>
+                            <ol type="A">
+                                <li>Pilihan A</li>
+                                <li>Pilihan B</li>
+                            </ol>
+                            <hr>
+                            <ol type="a">
+                                <li>Opsi a</li>
+                                <li>Opsi b</li>
+                            </ol>
+                            <hr>
+                            <ol type="I">
+                                <li>Bab Satu</li>
+                                <li>Bab Dua</li>
+                            </ol>
+                            <hr>
+                            <ol type="i">
+                                <li>Butir ke-i</li>
+                                <li>Butir ke-ii</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Form & Button -->
+            <div class="col-lg-6 mb-4">
+                <div class="materi-card h-100">
+                    <div class="materi-header justify-content-between">
+                        <div class="d-flex align-items-center gap-2"><span class="badge-html">5</span> Form & Input Lengkap</div>
+                        <small class="fw-normal"><a href="https://www.w3schools.com/html/html_forms.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-muted small">Formulir digunakan untuk mengumpulkan input data dari pengguna. Untuk mengontrol perilaku input, kita bisa menambahkan atribut tambahan seperti:
+                        <ul>
+                            <li><code>required</code>: Mewajibkan bidang diisi sebelum dikirim.</li>
+                            <li><code>readonly</code>: Input hanya bisa dibaca, nilainya tidak bisa diedit tetapi tetap ikut terkirim.</li>
+                            <li><code>disabled</code>: Menonaktifkan input, nilainya tidak bisa diedit dan tidak akan terkirim.</li>
+                            <li><code>min</code> & <code>max</code>: Membatasi nilai angka terkecil dan terbesar.</li>
+                            <li><code>value</code>: Memberikan nilai default bawaan elemen.</li>
+                        </ul>
+                        </p>
+                        <div class="code-window mb-4">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                            </div>
+<pre><code><span class="t">&lt;form&gt;</span>
+  <span class="c">&lt;!-- Input teks biasa dengan atribut required --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Nama Pengguna (Wajib):<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"text"</span> <span class="a">placeholder=</span><span class="s">"Ketik nama..."</span> <span class="a">required</span><span class="t">&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Input dengan nilai awal dan readonly --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Negara Asal (Hanya Baca):<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"text"</span> <span class="a">value=</span><span class="s">"Indonesia"</span> <span class="a">readonly</span><span class="t">&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Input dinonaktifkan (disabled) --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Status Akun (Nonaktif):<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"text"</span> <span class="a">value=</span><span class="s">"Belum Terverifikasi"</span> <span class="a">disabled</span><span class="t">&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Input sandi --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Kata Sandi:<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"password"</span> <span class="a">placeholder=</span><span class="s">"Ketik password..."</span><span class="t">&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Input email --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Email Aktif:<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"email"</span> <span class="a">placeholder=</span><span class="s">"contoh@email.com"</span><span class="t">&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Input angka dengan batasan min & max --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Umur (Min 1 s/d Max 100):<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"number"</span> <span class="a">min=</span><span class="s">"1"</span> <span class="a">max=</span><span class="s">"100"</span><span class="t">&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Input tanggal --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Tanggal Lahir:<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"date"</span><span class="t">&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Input Pilihan Radio (Hanya pilih salah satu) --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Jenis Kelamin:<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"radio"</span> <span class="a">name=</span><span class="s">"jk"</span> <span class="a">value=</span><span class="s">"L"</span><span class="t">&gt;</span> Laki-laki
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"radio"</span> <span class="a">name=</span><span class="s">"jk"</span> <span class="a">value=</span><span class="s">"P"</span><span class="t">&gt;</span> Perempuan<br><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Input Pilihan Checkbox (Bisa pilih banyak) --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Hobi:<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"checkbox"</span> <span class="a">value=</span><span class="s">"membaca"</span><span class="t">&gt;</span> Membaca
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"checkbox"</span> <span class="a">value=</span><span class="s">"coding"</span><span class="t">&gt;</span> Koding<br><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Dropdown (Select Option) --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Program Studi:<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;select&gt;</span>
+    <span class="t">&lt;option&gt;</span>Informatika<span class="t">&lt;/option&gt;</span>
+    <span class="t">&lt;option&gt;</span>Sistem Informasi<span class="t">&lt;/option&gt;</span>
+  <span class="t">&lt;/select&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Input File --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Unggah Foto:<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type=</span><span class="s">"file"</span><span class="t">&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Area Teks Panjang --&gt;</span>
+  <span class="t">&lt;label&gt;</span>Alamat Lengkap:<span class="t">&lt;/label&gt;</span><span class="t">&lt;br&gt;</span>
+  <span class="t">&lt;textarea</span> <span class="a">rows=</span><span class="s">"4"</span> <span class="a">cols=</span><span class="s">"30"</span> <span class="a">placeholder=</span><span class="s">"Tulis disini..."</span><span class="t">&gt;</span><span class="t">&lt;/textarea&gt;</span><span class="t">&lt;br&gt;</span><span class="t">&lt;br&gt;</span>
+
+  <span class="c">&lt;!-- Tombol Aksi --&gt;</span>
+  <span class="t">&lt;button</span> <span class="a">type=</span><span class="s">"submit"</span><span class="t">&gt;</span>Kirim<span class="t">&lt;/button&gt;</span>
+  <span class="t">&lt;button</span> <span class="a">type=</span><span class="s">"reset"</span><span class="t">&gt;</span>Reset<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></code></pre>
+                        </div>
+                        <div class="preview-box">
+                            <form onsubmit="event.preventDefault()">
+                                <label>Nama Pengguna (Wajib):</label><br>
+                                <input type="text" placeholder="Ketik nama..." required><br><br>
+
+                                <label>Negara Asal (Hanya Baca):</label><br>
+                                <input type="text" value="Indonesia" readonly><br><br>
+
+                                <label>Status Akun (Nonaktif):</label><br>
+                                <input type="text" value="Belum Terverifikasi" disabled><br><br>
+
+                                <label>Kata Sandi:</label><br>
+                                <input type="password" placeholder="Ketik password..."><br><br>
+
+                                <label>Email Aktif:</label><br>
+                                <input type="email" placeholder="contoh@email.com"><br><br>
+
+                                <label>Umur (Min 1 s/d Max 100):</label><br>
+                                <input type="number" min="1" max="100"><br><br>
+
+                                <label>Tanggal Lahir:</label><br>
+                                <input type="date"><br><br>
+
+                                <label>Jenis Kelamin:</label><br>
+                                <input type="radio" name="jk_preview" value="L"> Laki-laki
+                                <input type="radio" name="jk_preview" value="P"> Perempuan<br><br>
+
+                                <label>Hobi:</label><br>
+                                <input type="checkbox" value="membaca"> Membaca
+                                <input type="checkbox" value="coding"> Koding<br><br>
+
+                                <label>Program Studi:</label><br>
+                                <select>
+                                    <option>Informatika</option>
+                                    <option>Sistem Informasi</option>
+                                </select><br><br>
+
+                                <label>Unggah Foto:</label><br>
+                                <input type="file"><br><br>
+
+                                <label>Alamat Lengkap:</label><br>
+                                <textarea rows="4" cols="30" placeholder="Tulis disini..."></textarea><br><br>
+
+                                <button type="submit">Kirim</button>
+                                <button type="reset">Reset</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Atribut Tambahan & Embed/Iframe -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-html">6</span> Atribut Tambahan & Embed (Iframe)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/html/html_iframe.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4">
+                <p class="text-muted">Selain atribut dasar yang sudah dibahas, berikut beberapa atribut penting lainnya yang sering digunakan pada berbagai tag HTML:</p>
+                <ul>
+                    <li><code>id</code>: Pengenal unik untuk elemen. Setiap <code>id</code> hanya boleh digunakan <strong>satu kali</strong> dalam satu halaman. Berguna untuk navigasi internal (<code>href="#id_elemen"</code>) dan manipulasi CSS/JavaScript. Contoh: <code>&lt;section id="kontak"&gt;</code>.</li>
+                    <li><code>alt</code>: Teks alternatif pada gambar (<code>&lt;img&gt;</code>). Ditampilkan jika gambar gagal dimuat dan dibaca oleh pembaca layar (screen reader). <strong>Wajib ada</strong> demi aksesibilitas.</li>
+                    <li><code>width</code> & <code>height</code>: Mengatur lebar dan tinggi elemen media (gambar, video, iframe) dalam satuan piksel. Contoh: <code>&lt;img src="foto.jpg" width="300" height="200"&gt;</code>.</li>
+                </ul>
+                
+                <h6 class="fw-bold text-dark mt-4">Menyematkan Konten Eksternal dengan <code>&lt;iframe&gt;</code></h6>
+                <p class="text-muted">Tag <code>&lt;iframe&gt;</code> (Inline Frame) digunakan untuk menampilkan halaman web lain di dalam halaman kita, seperti peta Google Maps atau video YouTube. Atribut penting pada iframe:</p>
+                <ul>
+                    <li><code>src</code>: URL sumber konten yang akan ditampilkan.</li>
+                    <li><code>width</code> & <code>height</code>: Dimensi jendela iframe dalam piksel.</li>
+                    <li><code>allowfullscreen</code>: Mengizinkan konten tampil layar penuh.</li>
+                    <li><code>loading="lazy"</code>: Memuat iframe hanya saat terlihat di layar (menghemat bandwidth).</li>
+                    <li><code>frameborder</code>: Menampilkan atau menyembunyikan garis tepi (0 = tanpa border).</li>
+                </ul>
+
+                <div class="row mt-4">
+                    <!-- Embed Google Maps -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="code-window mb-3">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                            </div>
+<pre><code><span class="c">&lt;!-- Embed Google Maps --&gt;</span>
+<span class="t">&lt;iframe</span>
+  <span class="a">src=</span><span class="s">"https://www.google.com/maps/embed?pb=..."</span>
+  <span class="a">width=</span><span class="s">"100%"</span>
+  <span class="a">height=</span><span class="s">"300"</span>
+  <span class="a">loading=</span><span class="s">"lazy"</span>
+  <span class="a">allowfullscreen</span>
+<span class="t">&gt;&lt;/iframe&gt;</span></code></pre>
+                        </div>
+                        <div class="preview-box">
+                            <p><strong>📍 Google Maps — Kampus UNM Jatiwaringin:</strong></p>
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.1190485492584!2d106.9026544698998!3d-6.248039679905916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f32c339cdd87%3A0x279ceb8fffbb3057!2sUniversitas%20Nusa%20Mandiri%20kampus%20Jatiwaringin!5e0!3m2!1sid!2sid!4v1781142775494!5m2!1sid!2sid" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Embed YouTube -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="code-window mb-3">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                            </div>
+<pre><code><span class="c">&lt;!-- Embed Video YouTube --&gt;</span>
+<span class="t">&lt;iframe</span>
+  <span class="a">width=</span><span class="s">"100%"</span>
+  <span class="a">height=</span><span class="s">"300"</span>
+  <span class="a">src=</span><span class="s">"https://www.youtube.com/embed/ID_VIDEO"</span>
+  <span class="a">title=</span><span class="s">"YouTube video player"</span>
+  <span class="a">frameborder=</span><span class="s">"0"</span>
+  <span class="a">allowfullscreen</span>
+<span class="t">&gt;&lt;/iframe&gt;</span></code></pre>
+                        </div>
+                        <div class="preview-box">
+                            <p><strong>🎬 YouTube — Menjadi SpongeBob:</strong></p>
+                            <iframe width="100%" height="250" src="https://www.youtube.com/embed/WJD76p3xndU?si=aOdi4vx97UBWwBIN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 7. Tabel (Table) -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-html">7</span> Tabel (Struktur Data Baris & Kolom)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/html/html_tables.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4">
+                <p class="text-muted">Tabel digunakan untuk menampilkan data dalam bentuk baris dan kolom. Struktur tabel di HTML menggunakan tag <code>&lt;table&gt;</code>, baris dengan <code>&lt;tr&gt;</code>, kolom judul dengan <code>&lt;th&gt;</code>, dan kolom isi dengan <code>&lt;td&gt;</code>. Untuk dokumen yang rapi, gunakan pembagi area <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, dan <code>&lt;tfoot&gt;</code>. Atribut seperti <code>border</code> (garis tepi), <code>cellpadding</code> (jarak dalam sel), dan <code>cellspacing</code> (jarak antar sel) dapat digunakan untuk mengatur bentuk dasar tabel. Selain itu, terdapat atribut penggabungan sel: <code>colspan</code> (menggabungkan kolom secara mendatar ke samping) dan <code>rowspan</code> (menggabungkan baris secara tegak ke bawah).</p>
+                <div class="row">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="code-window h-100">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                            </div>
+<pre><code><span class="t">&lt;table</span> <span class="a">border=</span><span class="s">"1"</span> <span class="a">cellpadding=</span><span class="s">"8"</span> <span class="a">cellspacing=</span><span class="s">"0"</span><span class="t">&gt;</span>
+  <span class="t">&lt;thead&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;th&gt;</span>No<span class="t">&lt;/th&gt;</span>
+      <span class="t">&lt;th&gt;</span>Nama Mahasiswa<span class="t">&lt;/th&gt;</span>
+      <span class="t">&lt;th&gt;</span>Kontak / HP<span class="t">&lt;/th&gt;</span>
+      <span class="t">&lt;th&gt;</span>Jurusan<span class="t">&lt;/th&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/thead&gt;</span>
+  <span class="t">&lt;tbody&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;td&gt;</span>1<span class="t">&lt;/td&gt;</span>
+      <span class="t">&lt;td&gt;</span>Rian Prasetyo<span class="t">&lt;/td&gt;</span>
+      <span class="t">&lt;td&gt;</span>0812-3456<span class="t">&lt;/td&gt;</span>
+      <span class="c">&lt;!-- rowspan="2" menggabungkan 2 baris ke bawah --&gt;</span>
+      <span class="t">&lt;td</span> <span class="a">rowspan=</span><span class="s">"2"</span><span class="t">&gt;</span>Informatika<span class="t">&lt;/td&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;td&gt;</span>2<span class="t">&lt;/td&gt;</span>
+      <span class="t">&lt;td&gt;</span>Siti Khotimah<span class="t">&lt;/td&gt;</span>
+      <span class="t">&lt;td&gt;</span>0857-7890<span class="t">&lt;/td&gt;</span>
+      <span class="c">&lt;!-- Kolom Jurusan ditiadakan di baris ini karena rowspan di atas --&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/tbody&gt;</span>
+  <span class="t">&lt;tfoot&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="c">&lt;!-- colspan="4" menggabungkan 4 kolom ke samping --&gt;</span>
+      <span class="t">&lt;td</span> <span class="a">colspan=</span><span class="s">"4"</span><span class="t">&gt;</span>Total Aktif: 2 Orang (Prodi Informatika)<span class="t">&lt;/td&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/tfoot&gt;</span>
+<span class="t">&lt;/table&gt;</span></code></pre>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="preview-box h-100 d-flex flex-column justify-content-center align-items-center">
+                            <table border="1" cellpadding="8" cellspacing="0">
+                              <thead>
+                                <tr>
+                                  <th>No</th>
+                                  <th>Nama Mahasiswa</th>
+                                  <th>Kontak / HP</th>
+                                  <th>Jurusan</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>1</td>
+                                  <td>Rian Prasetyo</td>
+                                  <td>0812-3456</td>
+                                  <td rowspan="2" align="center" valign="middle">Informatika</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>Siti Khotimah</td>
+                                  <td>0857-7890</td>
+                                </tr>
+                              </tbody>
+                              <tfoot>
+                                <tr>
+                                  <td colspan="4">Total Aktif: 2 Orang (Prodi Informatika)</td>
+                                </tr>
+                              </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Tag Semantik HTML5 -->
+        <div class="materi-card">
+            <div class="materi-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-html">8</span> Elemen Semantik (Layouting)
+                </div>
+                <small class="fw-normal"><a href="https://www.w3schools.com/html/html5_semantic_elements.asp" target="_blank" class="text-decoration-none text-secondary">Sumber: W3Schools</a></small>
+            </div>
+            <div class="p-4">
+                <p class="text-muted">Untuk membagi struktur website (layout), kita tidak lagi hanya menggunakan <code>&lt;div&gt;</code>, melainkan tag bermakna (Semantik) yang ramah SEO dan mudah dibaca (Sangat berguna untuk menyusun CSS Framework nantinya).</p>
+                
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="code-window h-100">
+                            <div class="code-window-header">
+                                <div class="mac-btn red"></div><div class="mac-btn yellow"></div><div class="mac-btn green"></div>
+                            </div>
+<pre><code><span class="c">&lt;!-- Bagian Paling Atas (Logo/Navigasi) --&gt;</span>
+<span class="t">&lt;header&gt;</span>
+  <span class="t">&lt;nav&gt;</span> Menu 1 | Menu 2 <span class="t">&lt;/nav&gt;</span>
+<span class="t">&lt;/header&gt;</span>
+
+<span class="c">&lt;!-- Konten Utama Halaman --&gt;</span>
+<span class="t">&lt;main&gt;</span>
+  <span class="t">&lt;section&gt;</span> Hero Banner <span class="t">&lt;/section&gt;</span>
+  <span class="t">&lt;section&gt;</span> Tentang Kami <span class="t">&lt;/section&gt;</span>
+  <span class="c">&lt;!-- Div: Pembungkus umum tanpa makna spesifik --&gt;</span>
+  <span class="t">&lt;div</span> <span class="a">class=</span><span class="s">"container"</span><span class="t">&gt;</span> Isi <span class="t">&lt;/div&gt;</span>
+<span class="t">&lt;/main&gt;</span>
+
+<span class="c">&lt;!-- Bagian Paling Bawah (Hak Cipta) --&gt;</span>
+<span class="t">&lt;footer&gt;</span> © 2026 Hak Cipta <span class="t">&lt;/footer&gt;</span></code></pre>
+                        </div>
+                    </div>
+                    <div class="col-md-5 mt-4 mt-md-0">
+                        <div class="preview-box d-flex flex-column gap-2 text-center fw-bold" style="background: #f8fafc; border:none;">
+                            <div class="p-2 border rounded bg-white" style="color: #64748b;">&lt;header&gt; / &lt;nav&gt;</div>
+                            <div class="p-5 border rounded bg-white flex-grow-1" style="color: #64748b;">
+                                &lt;main&gt; <br><br>
+                                <span class="badge bg-light text-dark border fw-normal">&lt;section&gt; / &lt;div&gt;</span>
+                            </div>
+                            <div class="p-2 border rounded bg-white" style="color: #64748b;">&lt;footer&gt;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Referensi / Daftar Pustaka -->
+        <div class="materi-card">
+            <div class="materi-header text-dark" style="background: #e2e8f0; border-bottom: 1px solid #cbd5e1;">
+                <span class="badge bg-secondary text-white px-2 py-1 me-2">Ref</span> Referensi & Sumber Belajar
+            </div>
+            <div class="p-4">
+                <p class="text-muted mb-3">Untuk memperdalam pembelajaran mengenai standardisasi, struktur, serta fungsionalitas tag HTML secara menyeluruh, Anda dapat mengunjungi pustaka referensi resmi dan terpercaya berikut:</p>
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-3">
+                        <div class="pe-3">
+                            <h6 class="fw-bold text-primary mb-1">W3Schools HTML Tutorial</h6>
+                            <p class="small text-muted mb-0">Panduan interaktif dan referensi cepat sintaks HTML terlengkap yang ramah pemula untuk latihan mandiri.</p>
+                        </div>
+                        <a href="https://www.w3schools.com/html/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 flex-shrink-0">Kunjungi Situs &rarr;</a>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-3">
+                        <div class="pe-3">
+                            <h6 class="fw-bold text-primary mb-1">MDN Web Docs - HTML Reference</h6>
+                            <p class="small text-muted mb-0">Dokumentasi teknis mendalam dan spesifikasi elemen HTML terlengkap dari Mozilla Developer Network untuk pengembang web profesional.</p>
+                        </div>
+                        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 flex-shrink-0">Kunjungi Situs &rarr;</a>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-3">
+                        <div class="pe-3">
+                            <h6 class="fw-bold text-primary mb-1">W3C (World Wide Web Consortium)</h6>
+                            <p class="small text-muted mb-0">Halaman resmi dari organisasi standar internasional yang merumuskan spesifikasi teknologi dan standardisasi Web dunia.</p>
+                        </div>
+                        <a href="https://www.w3.org/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 flex-shrink-0">Kunjungi Situs &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. KUIS -->
+        <h3 class="mb-4 mt-5 fw-bold text-center">Evaluasi & Praktik Lanjutan</h3>
+        
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-html">Kuis</span> Kuis Pemahaman HTML (10 Soal)
+            </div>
+            <div class="p-4">
+                <form id="quizForm" onsubmit="submitQuiz(event)">
+                    <ol class="ps-3">
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Siapa pencipta awal dari HTML?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q1" id="q1a"> <label class="form-check-label" for="q1a">Bill Gates</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q1" id="q1b"> <label class="form-check-label" for="q1b">Tim Berners-Lee</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q1" id="q1c"> <label class="form-check-label" for="q1c">Mark Zuckerberg</label></div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Apa kepanjangan dari singkatan HTML?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q2" id="q2a"> <label class="form-check-label" for="q2a">HyperText Markup Language</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q2" id="q2b"> <label class="form-check-label" for="q2b">Hyper Tool Markup Language</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q2" id="q2c"> <label class="form-check-label" for="q2c">HyperText Make Language</label></div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Tag HTML apa yang digunakan untuk membuat tautan (hyperlink)?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q3" id="q3a"> <label class="form-check-label" for="q3a">&lt;link&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q3" id="q3b"> <label class="form-check-label" for="q3b">&lt;a&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q3" id="q3c"> <label class="form-check-label" for="q3c">&lt;href&gt;</label></div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Bagaimana cara membuat teks menjadi tebal menggunakan HTML?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q4" id="q4a"> <label class="form-check-label" for="q4a">&lt;b&gt; atau &lt;strong&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q4" id="q4b"> <label class="form-check-label" for="q4b">&lt;i&gt; atau &lt;em&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q4" id="q4c"> <label class="form-check-label" for="q4c">&lt;bold&gt;</label></div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Tag yang digunakan untuk membuat daftar tak berurutan (bullet points) adalah?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q5" id="q5a"> <label class="form-check-label" for="q5a">&lt;ol&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q5" id="q5b"> <label class="form-check-label" for="q5b">&lt;list&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q5" id="q5c"> <label class="form-check-label" for="q5c">&lt;ul&gt;</label></div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Tag &lt;img&gt; membutuhkan atribut wajib apa untuk menentukan sumber file gambar?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q6" id="q6a"> <label class="form-check-label" for="q6a">src</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q6" id="q6b"> <label class="form-check-label" for="q6b">href</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q6" id="q6c"> <label class="form-check-label" for="q6c">link</label></div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Elemen pembungkus paling umum yang tidak memiliki makna semantik khusus adalah?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q7" id="q7a"> <label class="form-check-label" for="q7a">&lt;span&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q7" id="q7b"> <label class="form-check-label" for="q7b">&lt;div&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q7" id="q7c"> <label class="form-check-label" for="q7c">&lt;section&gt;</label></div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Tag untuk memaksa teks turun ke baris baru (enter) adalah?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q8" id="q8a"> <label class="form-check-label" for="q8a">&lt;br&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q8" id="q8b"> <label class="form-check-label" for="q8b">&lt;hr&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q8" id="q8c"> <label class="form-check-label" for="q8c">&lt;enter&gt;</label></div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Di mana elemen penamaan tab &lt;title&gt; diletakkan dalam struktur dokumen HTML?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q9" id="q9a"> <label class="form-check-label" for="q9a">Di dalam &lt;head&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q9" id="q9b"> <label class="form-check-label" for="q9b">Di dalam &lt;body&gt;</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q9" id="q9c"> <label class="form-check-label" for="q9c">Di dalam &lt;footer&gt;</label></div>
+                        </li>
+                        <li class="mb-4">
+                            <p class="mb-2 fw-medium">Versi HTML manakah yang mengenalkan tag semantik layout seperti &lt;header&gt;, &lt;footer&gt;, dan &lt;article&gt;?</p>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q10" id="q10a"> <label class="form-check-label" for="q10a">HTML4</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q10" id="q10b"> <label class="form-check-label" for="q10b">XHTML</label></div>
+                            <div class="form-check"><input class="form-check-input" type="radio" name="q10" id="q10c"> <label class="form-check-label" for="q10c">HTML5</label></div>
+                        </li>
+                    </ol>
+                    <div id="quizAlert" class="alert alert-danger d-none mb-3" role="alert">
+                        ⚠️ <strong>Perhatian:</strong> Harap lengkapi semua jawaban kuis terlebih dahulu sebelum mengirim!
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" id="btnSubmitQuiz" class="btn btn-primary mt-3 px-4 rounded-pill">Kirim Jawaban Kuis</button>
+                        <button type="button" id="btnResetQuiz" class="btn btn-outline-secondary mt-3 px-4 rounded-pill d-none" onclick="resetQuiz()">Ulangi Kuis</button>
+                    </div>
+                </form>
+
+                <div id="quizSummaryContainer" class="d-none mt-4">
+                    <div class="card border-0 bg-light rounded-4 p-4 shadow-sm">
+                        <div class="row align-items-center">
+                            <div class="col-md-4 text-center border-md-end mb-3 mb-md-0">
+                                <h5 class="text-muted mb-2">Nilai Kamu</h5>
+                                <div class="display-2 fw-bold text-primary" id="quizScoreText">0</div>
+                                <span class="badge px-3 py-2 rounded-pill mt-1" id="quizStatusBadge">Lulus</span>
+                            </div>
+                            <div class="col-md-8 ps-md-4">
+                                <h4 class="fw-bold mb-2 text-dark">Ringkasan Hasil Kuis</h4>
+                                <p class="text-secondary mb-3" id="quizFeedbackMessage">Feedback</p>
+                                <div class="progress mb-3" style="height: 10px;">
+                                    <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="quizProgressBar"></div>
+                                </div>
+                                <div class="d-flex justify-content-between text-muted small">
+                                    <span>Jawaban Benar: <strong class="text-success" id="correctCountText">0</strong></span>
+                                    <span>Jawaban Salah: <strong class="text-danger" id="incorrectCountText">0</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDI KASUS (Disembunyikan agar dipraktikkan bersama di kelas)
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-html">Studi Kasus</span> Latihan Perancangan Halaman
+            </div>
+            <div class="p-4">
+                <p class="text-muted mb-4">Untuk memantapkan pemahaman dasar HTML Anda, berikut adalah dua contoh studi kasus perancangan kerangka website yang sering dijumpai di dunia nyata. Kedua file menggunakan <strong>HTML murni tanpa CSS/JS</strong>, cocok untuk praktik bersama di kelas. Silakan buka dan pelajari strukturnya:</p>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-primary text-white p-2 rounded me-3" style="width:40px; height:40px; display:flex; justify-content:center; align-items:center;">🏢</div>
+                                    <h5 class="card-title fw-bold text-primary mb-0">Studi Kasus 1: Landing Page</h5>
+                                </div>
+                                <p class="card-text text-dark fw-medium"><strong>Kampus Universitas Nusa Mandiri</strong></p>
+                                <p class="small text-muted">Halaman landing page kampus lengkap dengan komponen:</p>
+                                <ul class="small">
+                                    <li><strong>Header (&lt;header&gt;):</strong> Logo kampus dan Navigasi link (Beranda, Profil, Fakultas, Kontak).</li>
+                                    <li><strong>Hero Section (&lt;section&gt;):</strong> Judul utama (H1) slogan <span class="fst-italic text-primary">"Nusa Mandiri - Ubah Mimpi Jadi Prestasi"</span> beserta tombol pendaftaran.</li>
+                                    <li><strong>Fakultas (&lt;section&gt;):</strong> Daftar program studi menggunakan Tabel dan List.</li>
+                                    <li><strong>Fasilitas:</strong> Tabel fasilitas dengan contoh <code>rowspan</code> dan <code>colspan</code>.</li>
+                                    <li><strong>Footer (&lt;footer&gt;):</strong> Informasi alamat lengkap dan hak cipta.</li>
+                                </ul>
+                                <a href="studi_kasus_lp.html" target="_blank" class="btn btn-primary btn-sm mt-3 w-100 rounded-pill">🚀 Buka Studi Kasus 1 &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-secondary text-white p-2 rounded me-3" style="width:40px; height:40px; display:flex; justify-content:center; align-items:center;">📝</div>
+                                    <h5 class="card-title fw-bold text-secondary mb-0">Studi Kasus 2: Form Registrasi</h5>
+                                </div>
+                                <p class="card-text text-dark fw-medium"><strong>Penerimaan Mahasiswa Baru (PMB)</strong></p>
+                                <p class="small text-muted">Formulir registrasi PMB lengkap dengan komponen:</p>
+                                <ul class="small">
+                                    <li><strong>Fieldset &amp; Legend:</strong> Pengelompokan formulir (Data Pribadi, Kontak, Asal Sekolah, dll).</li>
+                                    <li><strong>Input Lengkap:</strong> text, email, tel, date, number, radio, checkbox, file.</li>
+                                    <li><strong>Select &amp; Optgroup:</strong> Dropdown dengan pengelompokan fakultas.</li>
+                                    <li><strong>Textarea:</strong> Area teks untuk alamat dan motivasi dengan <code>rows</code> &amp; <code>cols</code>.</li>
+                                    <li><strong>Tabel Jadwal &amp; Biaya:</strong> Contoh penggunaan <code>rowspan</code> dan <code>colspan</code>.</li>
+                                </ul>
+                                <a href="studi_kasus_registrasi.html" target="_blank" class="btn btn-secondary btn-sm mt-3 w-100 rounded-pill">📋 Buka Studi Kasus 2 &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        -->
+
+        <!-- TUGAS INDIVIDU (Disembunyikan agar audiens mengerjakan secara mandiri)
+        <div class="materi-card">
+            <div class="materi-header">
+                <span class="badge-html">Tugas Individu</span> Duplikasi 3 Template Praktik
+            </div>
+            <div class="p-4">
+                <p>Sebagai evaluasi akhir materi fundamental HTML, silakan buka ketiga file contoh di bawah ini. Tugas Anda adalah <strong>menduplikasi (coding ulang dari nol tanpa copy-paste code source)</strong> desain HTML-nya agar tangan Anda lebih terbiasa menulis tag pembuka dan penutup secara terstruktur:</p>
+                
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="duplikat_html1.html" target="_blank" class="btn btn-light border shadow-sm d-flex flex-column align-items-center justify-content-center p-3 text-decoration-none" style="flex:1; min-width: 150px; border-radius: 15px; transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <span class="fs-1 mb-2">👤</span>
+                        <span class="fw-bold text-dark">Duplikat 1</span>
+                        <span class="small text-muted">Profil Biodata / CV</span>
+                    </a>
+                    
+                    <a href="duplikat_html2.html" target="_blank" class="btn btn-light border shadow-sm d-flex flex-column align-items-center justify-content-center p-3 text-decoration-none" style="flex:1; min-width: 150px; border-radius: 15px; transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <span class="fs-1 mb-2">📰</span>
+                        <span class="fw-bold text-dark">Duplikat 2</span>
+                        <span class="small text-muted">Struktur Artikel Blog</span>
+                    </a>
+                    
+                    <a href="duplikat_html3.html" target="_blank" class="btn btn-light border shadow-sm d-flex flex-column align-items-center justify-content-center p-3 text-decoration-none" style="flex:1; min-width: 150px; border-radius: 15px; transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <span class="fs-1 mb-2">✉️</span>
+                        <span class="fw-bold text-dark">Duplikat 3</span>
+                        <span class="small text-muted">Formulir Kontak Pengaduan</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        -->
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between align-items-center border-top pt-4 mt-5">
+            <a href="index.html" class="btn btn-outline-secondary rounded-pill px-4"><i class="bi bi-grid-fill me-2"></i> Dashboard Utama</a>
+            <a href="materi_css.html" class="btn btn-primary rounded-pill px-4">Materi Selanjutnya: Fundamental CSS3 &rarr;</a>
+        </div>
+
+        <!-- Footer Copyright -->
+        <footer class="text-center py-4 mt-5 text-muted border-top">
+            <p class="mb-0">&copy; 2026 Universitas Nusa Mandiri. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        const correctAnswers = {
+            q1: 'q1b',
+            q2: 'q2a',
+            q3: 'q3b',
+            q4: 'q4a',
+            q5: 'q5c',
+            q6: 'q6a',
+            q7: 'q7b',
+            q8: 'q8a',
+            q9: 'q9a',
+            q10: 'q10c'
+        };
+
+        function submitQuiz(event) {
+            event.preventDefault();
+            
+            let allAnswered = true;
+            const answered = {};
+            
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selected) {
+                    allAnswered = false;
+                } else {
+                    answered[`q${i}`] = selected.id;
+                }
+            }
+            
+            const alertEl = document.getElementById('quizAlert');
+            if (!allAnswered) {
+                alertEl.classList.remove('d-none');
+                alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            } else {
+                alertEl.classList.add('d-none');
+            }
+            
+            let correctCount = 0;
+            for (let i = 1; i <= 10; i++) {
+                const qName = `q${i}`;
+                const selectedId = answered[qName];
+                const correctId = correctAnswers[qName];
+                
+                const correctEl = document.getElementById(correctId);
+                const correctParent = correctEl.closest('.form-check');
+                correctParent.classList.add('bg-success-subtle', 'border', 'border-success', 'rounded', 'p-2', 'px-3', 'mb-2', 'fw-bold', 'text-success');
+                
+                if (selectedId === correctId) {
+                    correctCount++;
+                } else {
+                    const selectedEl = document.getElementById(selectedId);
+                    const selectedParent = selectedEl.closest('.form-check');
+                    selectedParent.classList.add('bg-danger-subtle', 'border', 'border-danger', 'rounded', 'p-2', 'px-3', 'mb-2', 'text-danger');
+                }
+            }
+            
+            const score = correctCount * 10;
+            
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => radio.disabled = true);
+            
+            const scoreText = document.getElementById('quizScoreText');
+            const statusBadge = document.getElementById('quizStatusBadge');
+            const feedbackMsg = document.getElementById('quizFeedbackMessage');
+            const progressBar = document.getElementById('quizProgressBar');
+            const correctText = document.getElementById('correctCountText');
+            const incorrectText = document.getElementById('incorrectCountText');
+            
+            scoreText.textContent = score;
+            correctText.textContent = correctCount;
+            incorrectText.textContent = 10 - correctCount;
+            
+            progressBar.style.width = `${score}%`;
+            progressBar.setAttribute('aria-valuenow', score);
+            
+            if (score >= 80) {
+                statusBadge.textContent = 'Lulus';
+                statusBadge.className = 'badge bg-success text-white px-3 py-2 rounded-pill mt-1';
+                feedbackMsg.textContent = 'Luar biasa! Kamu memahami dasar HTML5 dengan sangat baik. Teruskan belajarmu!';
+            } else if (score >= 50) {
+                statusBadge.textContent = 'Cukup';
+                statusBadge.className = 'badge bg-warning text-dark px-3 py-2 rounded-pill mt-1';
+                feedbackMsg.textContent = 'Bagus! Kamu memahami sebagian besar konsep. Silakan ulas kembali soal yang salah untuk hasil maksimal.';
+            } else {
+                statusBadge.textContent = 'Gagal';
+                statusBadge.className = 'badge bg-danger text-white px-3 py-2 rounded-pill mt-1';
+                feedbackMsg.textContent = 'Tetap semangat! Baca kembali materi di atas dan coba kuis lagi untuk meningkatkan pemahamanmu.';
+            }
+            
+            document.getElementById('quizSummaryContainer').classList.remove('d-none');
+            document.getElementById('btnSubmitQuiz').classList.add('d-none');
+            document.getElementById('btnResetQuiz').classList.remove('d-none');
+            
+            document.getElementById('quizSummaryContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetQuiz() {
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                radio.disabled = false;
+                const parent = radio.closest('.form-check');
+                parent.className = 'form-check';
+                parent.classList.remove('fw-bold', 'text-success', 'text-danger');
+            });
+            
+            document.getElementById('quizForm').reset();
+            
+            document.getElementById('quizSummaryContainer').classList.add('d-none');
+            document.getElementById('btnSubmitQuiz').classList.remove('d-none');
+            document.getElementById('btnResetQuiz').classList.add('d-none');
+            document.getElementById('quizAlert').classList.add('d-none');
+        }
+    </script>
+</body>
+</html>
